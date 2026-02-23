@@ -1,5 +1,17 @@
 @file:Suppress("UnstableApiUsage")
 
+import java.util.Properties
+
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.inputStream().use { localProperties.load(it) }
+}
+
+fun getApiKey(propertyKey: String, envKey: String): String {
+    return localProperties.getProperty(propertyKey) ?: System.getenv(envKey) ?: ""
+}
+
 plugins {
     id("com.android.application")
     kotlin("android")
@@ -22,6 +34,12 @@ android {
         versionCode = 126
         versionName = "2.0.12"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val googleApiKey = getApiKey("GOOGLE_API_KEY", "GOOGLE_API_KEY")
+        buildConfigField("String", "GOOGLE_API_KEY", "\"$googleApiKey\"")
+
+        val requestKey = getApiKey("REQUEST_KEY", "REQUEST_KEY")
+        buildConfigField("String", "REQUEST_KEY", "\"$requestKey\"")
     }
 
     buildTypes {
