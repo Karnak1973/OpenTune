@@ -1,0 +1,3 @@
+## 2025-05-22 - Accessibility in Custom Icon Buttons
+**Learning:** The custom `ResizableIconButton` component hardcoded `contentDescription = null`, making all instances inaccessible to screen readers unless modified. This pattern of wrapping standard Compose components (like `Image` or `Icon`) in custom containers often hides accessibility properties.
+**Action:** When encountering custom UI components, first check if they expose essential accessibility properties like `contentDescription`. If not, add them as optional parameters to enable accessibility at the usage site without breaking existing usages.
