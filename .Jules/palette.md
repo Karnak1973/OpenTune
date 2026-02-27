@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility in Custom Composables
+**Learning:** Custom UI components like `ResizableIconButton` often hardcode `contentDescription = null`, silently breaking accessibility for all usages.
+**Action:** When creating or modifying base UI components, always expose a `contentDescription` parameter (nullable or with a default) to ensure consuming composables can provide context for screen readers.

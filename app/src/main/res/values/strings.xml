@@ -131,6 +131,9 @@
     <string name="sort_by_play_time">Play time</string>
     <string name="sort_by_custom">Custom order</string>
 
+    <string name="sort_descending">Sort descending</string>
+    <string name="sort_ascending">Sort ascending</string>
+
     <!-- Dialog -->
     <string name="media_id">Media id</string>
     <string name="mime_type">MIME type</string>
