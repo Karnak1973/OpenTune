@@ -1,0 +1,3 @@
+## 2023-10-27 - Accessibility Improvements in Player UI
+**Learning:** Found several interactive buttons in the `Player.kt` file (e.g., skip next, skip previous, like, more options, sleep timer, download) that had `contentDescription = null`. This makes them invisible to screen readers, degrading the experience for visually impaired users.
+**Action:** Replaced `contentDescription = null` with semantic `stringResource`s (e.g., `R.string.next_action`, `R.string.action_like`) to provide proper context. Added missing string definitions to `strings.xml`. In the future, always ensure new interactive elements include a descriptive `contentDescription`.
