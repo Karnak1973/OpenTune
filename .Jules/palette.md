@@ -1,0 +1,3 @@
+## 2026-03-05 - Jetpack Compose Wrapper Components and Accessibility
+**Learning:** When creating wrapper components in Jetpack Compose around primitive elements like `Image` or `Icon`, it's critical to avoid hardcoding `contentDescription = null` within the wrapper. Doing so swallows accessibility properties and prevents callers from providing meaningful descriptions for screen readers, breaking keyboard and screen reader accessibility for icon-only buttons.
+**Action:** Always expose a `contentDescription: String? = null` parameter on custom image/icon wrappers and pass it down to the internal Compose primitives.
