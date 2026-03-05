@@ -1,0 +1,3 @@
+## 2024-05-18 - Redundant Accessibility Labels in Compound Buttons
+**Learning:** Adding a `contentDescription` to an icon is a great accessibility win when the button is icon-only. However, when the `Icon` sits inside a `Surface` or `Row` that also contains text describing the action (e.g., "Play", "Delete"), the screen reader announces the action twice if both the icon and the text are labeled/read.
+**Action:** Always set `contentDescription = null` for `Icon` components that are visually accompanied by text labels within the same interactive container, while ensuring standalone icon buttons always have a meaningful string resource.

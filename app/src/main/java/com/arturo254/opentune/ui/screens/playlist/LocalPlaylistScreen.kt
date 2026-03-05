@@ -274,7 +274,7 @@ fun LocalPlaylistScreen(
                 icon = {
                     Icon(
                         painter = painterResource(R.drawable.edit),
-                        contentDescription = null
+                        contentDescription = stringResource(R.string.edit)
                     )
                 },
                 title = { Text(text = stringResource(R.string.edit_playlist)) },
@@ -638,7 +638,7 @@ fun LocalPlaylistScreen(
                                                         ) {
                                                             Icon(
                                                                 painter = painterResource(R.drawable.more_vert),
-                                                                contentDescription = null,
+                                                                contentDescription = stringResource(R.string.more_options),
                                                             )
                                                         }
 
@@ -649,7 +649,7 @@ fun LocalPlaylistScreen(
                                                             ) {
                                                                 Icon(
                                                                     painter = painterResource(R.drawable.drag_handle),
-                                                                    contentDescription = null,
+                                                                    contentDescription = stringResource(R.string.reorder),
                                                                 )
                                                             }
                                                         }
@@ -789,7 +789,7 @@ fun LocalPlaylistScreen(
                                                         ) {
                                                             Icon(
                                                                 painter = painterResource(R.drawable.more_vert),
-                                                                contentDescription = null,
+                                                                contentDescription = stringResource(R.string.more_options),
                                                             )
                                                         }
                                                         if (sortType == PlaylistSongSortType.CUSTOM && !locked && !selection && !isSearching) {
@@ -799,7 +799,7 @@ fun LocalPlaylistScreen(
                                                             ) {
                                                                 Icon(
                                                                     painter = painterResource(R.drawable.drag_handle),
-                                                                    contentDescription = null,
+                                                                    contentDescription = stringResource(R.string.reorder),
                                                                 )
                                                             }
                                                         }
@@ -935,7 +935,7 @@ fun LocalPlaylistScreen(
                         painter = painterResource(
                             if (selection) R.drawable.close else R.drawable.arrow_back
                         ),
-                        contentDescription = null
+                        contentDescription = stringResource(if (selection) R.string.close else R.string.back)
                     )
                 }
             },
@@ -955,7 +955,7 @@ fun LocalPlaylistScreen(
                             painter = painterResource(
                                 if (count == wrappedSongs.size) R.drawable.deselect else R.drawable.select_all
                             ),
-                            contentDescription = null
+                            contentDescription = stringResource(if (count == wrappedSongs.size) R.string.deselect else R.string.select_all)
                         )
                     }
 
@@ -978,7 +978,7 @@ fun LocalPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options)
                         )
                     }
                 } else if (!isSearching) {
@@ -987,7 +987,7 @@ fun LocalPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.search),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.search)
                         )
                     }
 
@@ -1005,7 +1005,7 @@ fun LocalPlaylistScreen(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.more_vert),
-                                contentDescription = null
+                                contentDescription = stringResource(R.string.more_options)
                             )
                         }
                     }
@@ -1116,7 +1116,7 @@ fun LocalPlaylistHeader(
                     customThumbnailUri != null -> {
                         AsyncImage(
                             model = customThumbnailUri,
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.playlist),
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .fillMaxSize()
@@ -1127,7 +1127,7 @@ fun LocalPlaylistHeader(
                     playlist.thumbnails.size == 1 -> {
                         AsyncImage(
                             model = playlist.thumbnails[0],
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.playlist),
                             contentScale = ContentScale.Crop,
                             modifier = Modifier
                                 .fillMaxSize()
@@ -1147,7 +1147,7 @@ fun LocalPlaylistHeader(
                             ).fastForEachIndexed { index, alignment ->
                                 AsyncImage(
                                     model = playlist.thumbnails.getOrNull(index),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.playlist),
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier
                                         .align(alignment)
@@ -1166,7 +1166,7 @@ fun LocalPlaylistHeader(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.queue_music),
-                                contentDescription = null,
+                                contentDescription = stringResource(R.string.playlist),
                                 tint = LocalContentColor.current.copy(alpha = 0.8f),
                                 modifier = Modifier.size(96.dp)
                             )
@@ -1224,7 +1224,7 @@ fun LocalPlaylistHeader(
         ) {
             Icon(
                 painter = painterResource(R.drawable.queue_music),
-                contentDescription = null,
+                contentDescription = stringResource(R.string.playlist),
                 modifier = Modifier.size(30.dp),
                 tint = MaterialTheme.colorScheme.onSurface
             )

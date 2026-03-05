@@ -1,0 +1,30 @@
+--- app/src/main/java/com/arturo254/opentune/ui/screens/playlist/LocalPlaylistScreen.kt
++++ app/src/main/java/com/arturo254/opentune/ui/screens/playlist/LocalPlaylistScreen.kt
+@@ -274,7 +274,7 @@
+                 icon = {
+                     Icon(
+                         painter = painterResource(R.drawable.edit),
+-                        contentDescription = null
++                        contentDescription = stringResource(R.string.edit)
+                     )
+                 },
+                 title = { Text(text = stringResource(R.string.edit_playlist)) },
+@@ -1272,7 +1272,7 @@
+                             if (editable) R.drawable.delete
+                             else if (playlist.playlist.bookmarkedAt != null) R.drawable.favorite
+                             else R.drawable.favorite_border
+                         ),
+-                        contentDescription = null,
++                        contentDescription = if (editable) stringResource(R.string.delete) else stringResource(R.string.save),
+                         modifier = Modifier.size(20.dp),
+                         tint = if (!editable && playlist.playlist.bookmarkedAt != null) {
+                             MaterialTheme.colorScheme.error
+@@ -1311,7 +1311,7 @@
+                 ) {
+                     Icon(
+                         painter = painterResource(R.drawable.play),
+-                        contentDescription = null,
++                        contentDescription = stringResource(R.string.play),
+                         modifier = Modifier.size(20.dp),
+                         tint = MaterialTheme.colorScheme.onPrimary
+                     )

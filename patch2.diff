@@ -1,0 +1,38 @@
+--- app/src/main/java/com/arturo254/opentune/ui/screens/playlist/LocalPlaylistScreen.kt
++++ app/src/main/java/com/arturo254/opentune/ui/screens/playlist/LocalPlaylistScreen.kt
+@@ -1116,7 +1116,7 @@
+                     customThumbnailUri != null -> {
+                         AsyncImage(
+                             model = customThumbnailUri,
+-                            contentDescription = null,
++                            contentDescription = stringResource(R.string.playlist),
+                             contentScale = ContentScale.Crop,
+                             modifier = Modifier
+                                 .fillMaxSize()
+@@ -1127,7 +1127,7 @@
+                     playlist.thumbnails.size == 1 -> {
+                         AsyncImage(
+                             model = playlist.thumbnails[0],
+-                            contentDescription = null,
++                            contentDescription = stringResource(R.string.playlist),
+                             contentScale = ContentScale.Crop,
+                             modifier = Modifier
+                                 .fillMaxSize()
+@@ -1147,7 +1147,7 @@
+                             ).fastForEachIndexed { index, alignment ->
+                                 AsyncImage(
+                                     model = playlist.thumbnails.getOrNull(index),
+-                                    contentDescription = null,
++                                    contentDescription = stringResource(R.string.playlist),
+                                     contentScale = ContentScale.Crop,
+                                     modifier = Modifier
+                                         .align(alignment)
+@@ -1166,7 +1166,7 @@
+                         ) {
+                             Icon(
+                                 painter = painterResource(R.drawable.queue_music),
+-                                contentDescription = null,
++                                contentDescription = stringResource(R.string.playlist),
+                                 tint = LocalContentColor.current.copy(alpha = 0.8f),
+                                 modifier = Modifier.size(96.dp)
+                             )
