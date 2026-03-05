@@ -1,0 +1,11 @@
+--- strings.xml
++++ strings.xml
+@@ -470,4 +470,8 @@
+     <string name="pill_elapsed_time_desc">Show playback position in pill</string>
+     <string name="notification_listener_permission_title">Notification Access Required</string>
+     <string name="notification_listener_permission_desc">This app requires Notification Access to detect playback and manage the Live Media notification.</string>
++    <string name="reorder">Reorder</string>
++    <string name="select_all">Select all</string>
++    <string name="deselect">Deselect</string>
++    <string name="playlist">Playlist</string>
+ </resources>
