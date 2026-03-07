@@ -130,6 +130,7 @@
     <string name="sort_by_length">Length</string>
     <string name="sort_by_play_time">Play time</string>
     <string name="sort_by_custom">Custom order</string>
+    <string name="sort_order">Sort order</string>
 
     <!-- Dialog -->
     <string name="media_id">Media id</string>
