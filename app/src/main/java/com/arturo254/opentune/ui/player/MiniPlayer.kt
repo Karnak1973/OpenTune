@@ -69,6 +69,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -348,7 +349,9 @@ fun MiniPlayer(
                                             R.drawable.play
                                         }
                                     ),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(
+                                        if (playbackState == Player.STATE_ENDED) R.string.replay else R.string.play
+                                    ),
                                     tint = Color.White,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -439,7 +442,7 @@ fun MiniPlayer(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.skip_next),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.next_action),
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                             modifier = Modifier.size(18.dp)
                         )
@@ -458,7 +461,9 @@ fun MiniPlayer(
                     painter = painterResource(
                         if (offsetXAnimatable.value > 0) R.drawable.skip_previous else R.drawable.skip_next
                     ),
-                    contentDescription = null,
+                    contentDescription = stringResource(
+                        if (offsetXAnimatable.value > 0) R.string.previous_action else R.string.next_action
+                    ),
                     tint = MaterialTheme.colorScheme.primary.copy(
                         alpha = (offsetXAnimatable.value.absoluteValue / autoSwipeThreshold).coerceIn(0f, 1f)
                     ),
