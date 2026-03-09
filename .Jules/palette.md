@@ -1,0 +1,3 @@
+## 2026-03-09 - Reusable Compose components and accessibility
+**Learning:** Reusable Compose wrapper components for `Icon`/`Image` (like `ResizableIconButton`) must explicitly declare a `contentDescription` parameter and propagate it down to the underlying layout elements. Otherwise, they swallow accessibility attributes and prevent screen readers from announcing them, even when interactive.
+**Action:** When adding or modifying Compose wrappers that act as buttons or informative imagery, always add a `contentDescription: String? = null` argument and apply it. Update all call sites (like in `SortHeader`) to provide descriptive string resources for accessibility.
