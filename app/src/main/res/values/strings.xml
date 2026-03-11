@@ -652,6 +652,7 @@
     <string name="pill_content_desc">Configure content for the status bar pill</string>
     <string name="play_action">Play</string>
     <string name="pause_action">Pause</string>
+    <string name="replay_action">Replay</string>
     <string name="next_action">Next</string>
     <string name="previous_action">Previous</string>
     <string name="loading_lyrics">Loading lyrics</string>
