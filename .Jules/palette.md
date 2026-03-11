@@ -1,0 +1,3 @@
+## 2026-03-11 - Adding accessibility labels to MiniPlayer interactive icons
+**Learning:** Found multiple instances where interactive `IconButton` wrapping `Icon`s had `contentDescription = null`, hindering screen reader accessibility. Purely decorative elements like `AsyncImage` can remain `null`, but actionable controls like Play/Pause, Skip Next, and gestures must have descriptive resources indicating their action.
+**Action:** Replaced `contentDescription = null` with appropriate string resources (e.g. `R.string.play_action`, `R.string.next_action`) conditionally based on app state in `MiniPlayer.kt`.

@@ -50,6 +50,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -348,7 +349,7 @@ fun MiniPlayer(
                                             R.drawable.play
                                         }
                                     ),
-                                    contentDescription = null,
+                                    contentDescription = if (playbackState == Player.STATE_ENDED) stringResource(R.string.replay_action) else if (isPlaying) stringResource(R.string.pause_action) else stringResource(R.string.play_action),
                                     tint = Color.White,
                                     modifier = Modifier.size(20.dp)
                                 )
@@ -439,7 +440,7 @@ fun MiniPlayer(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.skip_next),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.next_action),
                             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
                             modifier = Modifier.size(18.dp)
                         )
@@ -458,7 +459,7 @@ fun MiniPlayer(
                     painter = painterResource(
                         if (offsetXAnimatable.value > 0) R.drawable.skip_previous else R.drawable.skip_next
                     ),
-                    contentDescription = null,
+                    contentDescription = if (offsetXAnimatable.value > 0) stringResource(R.string.previous_action) else stringResource(R.string.next_action),
                     tint = MaterialTheme.colorScheme.primary.copy(
                         alpha = (offsetXAnimatable.value.absoluteValue / autoSwipeThreshold).coerceIn(0f, 1f)
                     ),
@@ -502,7 +503,7 @@ fun MiniMediaInfo(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.info),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.info_title),
                         tint = MaterialTheme.colorScheme.error,
                         modifier = Modifier.align(Alignment.Center),
                     )
