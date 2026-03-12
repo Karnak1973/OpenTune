@@ -1,0 +1,3 @@
+## 2024-03-22 - Screen Reader Double Announcements on Playback Controls
+**Learning:** Adding `contentDescription` to both an interactive container (like `Box` with `.clickable`) and its inner `Icon`/`Image` causes screen readers to announce the label twice. Additionally, when an `Icon` is paired with a descriptive `Text` element in the same row, the text itself serves as the accessible label.
+**Action:** Use `onClickLabel` inside the `.clickable` modifier for interactive containers instead of setting `contentDescription` on the inner image. For elements accompanied by text labels, keep the `Icon`s `contentDescription` as `null` to rely on the semantic context provided by the text.

@@ -915,7 +915,9 @@ fun BottomSheetPlayer(
                                 )
                             )
                             .background(textButtonColor)
-                            .clickable {
+                            .clickable(
+                                onClickLabel = if (currentSong?.song?.liked == true) stringResource(R.string.action_remove_like) else stringResource(R.string.action_like)
+                            ) {
                                 playerConnection.toggleLike()
                             }
                     ) {
@@ -925,7 +927,7 @@ fun BottomSheetPlayer(
                                     R.drawable.favorite
                                 else R.drawable.favorite_border
                             ),
-                            contentDescription = null,
+                            contentDescription = if (currentSong?.song?.liked == true) stringResource(R.string.action_remove_like) else stringResource(R.string.action_like),
                             colorFilter = ColorFilter.tint(
                                 if (currentSong?.song?.liked == true)
                                     MaterialTheme.colorScheme.error
@@ -943,7 +945,9 @@ fun BottomSheetPlayer(
                             .size(42.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(textButtonColor)
-                            .clickable {
+                            .clickable(
+                                onClickLabel = stringResource(R.string.download)
+                            ) {
                                 when (download?.state) {
                                     Download.STATE_COMPLETED -> {
                                         DownloadService.sendRemoveDownload(
@@ -985,7 +989,7 @@ fun BottomSheetPlayer(
                             Download.STATE_COMPLETED -> {
                                 Image(
                                     painter = painterResource(R.drawable.offline),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.remove_download),
                                     colorFilter = ColorFilter.tint(iconButtonColor),
                                     modifier = Modifier
                                         .align(Alignment.Center)
@@ -1004,7 +1008,7 @@ fun BottomSheetPlayer(
                             else -> {
                                 Image(
                                     painter = painterResource(R.drawable.download),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.download),
                                     colorFilter = ColorFilter.tint(iconButtonColor),
                                     modifier = Modifier
                                         .align(Alignment.Center)
@@ -1025,7 +1029,9 @@ fun BottomSheetPlayer(
                                 )
                             )
                             .background(textButtonColor)
-                            .clickable {
+                            .clickable(
+                                onClickLabel = stringResource(R.string.more_options_content_desc)
+                            ) {
                                 menuState.show {
                                     PlayerMenu(
                                         mediaMetadata = mediaMetadata,
@@ -1039,7 +1045,7 @@ fun BottomSheetPlayer(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.more_options_content_desc),
                             tint = iconButtonColor,
                             modifier = Modifier
                                 .align(Alignment.Center)
@@ -1234,7 +1240,8 @@ fun BottomSheetPlayer(
                         .clickable(
                             enabled = canSkipPrevious,
                             indication = null,
-                            interactionSource = backInteractionSource
+                            interactionSource = backInteractionSource,
+                            onClickLabel = stringResource(R.string.previous_action)
                         ) {
                             playerConnection.seekToPrevious()
                         },
@@ -1242,7 +1249,7 @@ fun BottomSheetPlayer(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.skip_previous),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.previous_action),
                         tint = sideButtonContentColor.copy(
                             alpha = if (canSkipPrevious) 1f else 0.5f
                         ),
@@ -1261,7 +1268,8 @@ fun BottomSheetPlayer(
                         .background(textButtonColor)
                         .clickable(
                             indication = null,
-                            interactionSource = playPauseInteractionSource
+                            interactionSource = playPauseInteractionSource,
+                            onClickLabel = if (isPlaying) stringResource(R.string.pause_action) else stringResource(R.string.play_action)
                         ) {
                             if (playbackState == STATE_ENDED) {
                                 playerConnection.player.seekTo(0, 0)
@@ -1280,13 +1288,13 @@ fun BottomSheetPlayer(
                             painter = painterResource(
                                 if (isPlaying) R.drawable.pause else R.drawable.play
                             ),
-                            contentDescription = null,
+                            contentDescription = null, // Set to null since the Text element provides the description
                             tint = iconButtonColor,
                             modifier = Modifier.size(32.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = if (isPlaying) stringResource(R.string.media3_controls_pause_description) else stringResource(R.string.play),
+                            text = if (isPlaying) stringResource(R.string.pause_action) else stringResource(R.string.play_action),
                             style = MaterialTheme.typography.titleMedium,
                             color = iconButtonColor
                         )
@@ -1305,7 +1313,8 @@ fun BottomSheetPlayer(
                         .clickable(
                             enabled = canSkipNext,
                             indication = null,
-                            interactionSource = nextInteractionSource
+                            interactionSource = nextInteractionSource,
+                            onClickLabel = stringResource(R.string.next_action)
                         ) {
                             playerConnection.seekToNext()
                         },
@@ -1313,7 +1322,7 @@ fun BottomSheetPlayer(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.skip_next),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.next_action),
                         tint = sideButtonContentColor.copy(
                             alpha = if (canSkipNext) 1f else 0.5f
                         ),
