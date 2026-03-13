@@ -373,7 +373,7 @@ fun CachePlaylistScreen(
                         painter = painterResource(
                             if (selection) R.drawable.close else R.drawable.arrow_back
                         ),
-                        contentDescription = null
+                        contentDescription = if (selection) stringResource(R.string.close) else stringResource(R.string.back)
                     )
                 }
             },

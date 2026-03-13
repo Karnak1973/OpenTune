@@ -159,7 +159,7 @@ fun VersionCard(uriHandler: UriHandler) {
                 trailingContent = {
                     Icon(
                         painter = painterResource(R.drawable.arrow_forward),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.forward),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp)
                     )
@@ -950,7 +950,7 @@ fun SettingsScreen(
             ) {
                 Icon(
                     painterResource(R.drawable.arrow_back),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.back),
                 )
             }
         },
