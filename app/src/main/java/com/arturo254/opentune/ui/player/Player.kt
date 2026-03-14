@@ -925,7 +925,11 @@ fun BottomSheetPlayer(
                                     R.drawable.favorite
                                 else R.drawable.favorite_border
                             ),
-                            contentDescription = null,
+                            contentDescription = stringResource(
+                                if (currentSong?.song?.liked == true)
+                                    R.string.action_remove_like
+                                else R.string.action_like
+                            ),
                             colorFilter = ColorFilter.tint(
                                 if (currentSong?.song?.liked == true)
                                     MaterialTheme.colorScheme.error
@@ -985,7 +989,7 @@ fun BottomSheetPlayer(
                             Download.STATE_COMPLETED -> {
                                 Image(
                                     painter = painterResource(R.drawable.offline),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.remove_download),
                                     colorFilter = ColorFilter.tint(iconButtonColor),
                                     modifier = Modifier
                                         .align(Alignment.Center)
@@ -1004,7 +1008,7 @@ fun BottomSheetPlayer(
                             else -> {
                                 Image(
                                     painter = painterResource(R.drawable.download),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.download),
                                     colorFilter = ColorFilter.tint(iconButtonColor),
                                     modifier = Modifier
                                         .align(Alignment.Center)
@@ -1039,7 +1043,7 @@ fun BottomSheetPlayer(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.more_options),
                             tint = iconButtonColor,
                             modifier = Modifier
                                 .align(Alignment.Center)
@@ -1242,7 +1246,7 @@ fun BottomSheetPlayer(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.skip_previous),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.previous_action),
                         tint = sideButtonContentColor.copy(
                             alpha = if (canSkipPrevious) 1f else 0.5f
                         ),
@@ -1313,7 +1317,7 @@ fun BottomSheetPlayer(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.skip_next),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.next_action),
                         tint = sideButtonContentColor.copy(
                             alpha = if (canSkipNext) 1f else 0.5f
                         ),
