@@ -1,0 +1,3 @@
+## 2025-02-23 - Dynamic accessibility labels for Compose Icons
+**Learning:** Reusable component wrappers (like `ResizableIconButton`) often swallow accessibility properties when their internal `Image` or `Icon` hardcodes `contentDescription = null`. Furthermore, interactive state-toggling icons (like sorting ascending/descending) require a dynamically evaluated string resource.
+**Action:** Always expose an optional `contentDescription: String? = null` parameter on reusable icon buttons and pass dynamically evaluated string resources (`stringResource(if (isDescending) R.string.sort_descending else R.string.sort_ascending)`) to reflect state changes.
