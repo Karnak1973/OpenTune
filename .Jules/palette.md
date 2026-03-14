@@ -1,0 +1,3 @@
+## 2025-02-15 - [Add string resources for contentDescription on icon-only buttons in Player]
+**Learning:** In Jetpack Compose, when adding interactive buttons (`Icon` or `Image`) inside a clickable container with no accompanying text label, the `contentDescription` parameter should NOT be `null`. Using an appropriate string resource provides essential context for screen reader users and maintains accessibility standards.
+**Action:** When adding or maintaining interactive icon buttons that lack visible text labels, explicitly use a relevant string resource for `contentDescription` (e.g. `stringResource(R.string.action_like)`).
