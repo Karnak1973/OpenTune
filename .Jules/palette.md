@@ -1,0 +1,4 @@
+
+## 2025-02-14 - Add ARIA Labels to "More Options" Icon Buttons
+**Learning:** By default, standard interactive elements containing only a visual icon (like `Icon(painter = painterResource(R.drawable.more_vert), contentDescription = null)`) are completely ignored by screen readers in Jetpack Compose, hindering accessibility for visually impaired users attempting to interact with context menus. Be careful to ensure the correct context description matches the icon being described (e.g. do not apply "more options" to a profile picture). Ensure `strings.xml` string resources exist before applying them.
+**Action:** Always provide a clear `contentDescription` string resource (e.g., `stringResource(R.string.more_options_content_desc)`) for standalone icon buttons unless they are purely decorative or their state/action is clearly described by a parent container's `onClickLabel`.
