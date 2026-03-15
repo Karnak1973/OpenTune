@@ -103,6 +103,7 @@ inline fun <reified T : Enum<T>> SortHeader(
                     Modifier
                         .size(32.dp)
                         .padding(8.dp),
+                contentDescription = stringResource(if (sortDescending) R.string.sort_ascending else R.string.sort_descending),
                 onClick = { onSortDescendingChange(!sortDescending) },
             )
         }
