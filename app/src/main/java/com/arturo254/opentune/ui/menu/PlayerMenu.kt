@@ -420,7 +420,9 @@ fun PlayerMenu(
                     modifier = Modifier
                         .size(28.dp)
                         .clip(CircleShape)
-                        .clickable {
+                        .clickable(
+                            onClickLabel = stringResource(if (isMuted) R.string.unmute else R.string.mute)
+                        ) {
                             isMuted = !isMuted
                             if (isMuted) {
                                 previousVolume = playerVolume.value
