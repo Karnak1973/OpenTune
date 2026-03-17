@@ -200,7 +200,7 @@ fun YouTubeSongMenu(
                 Icon(
                     painter = painterResource(if (librarySong?.song?.liked == true) R.drawable.favorite else R.drawable.favorite_border),
                     tint = if (librarySong?.song?.liked == true) MaterialTheme.colorScheme.error else LocalContentColor.current,
-                    contentDescription = null,
+                    contentDescription = if (librarySong?.song?.liked == true) stringResource(R.string.action_remove_like) else stringResource(R.string.action_like),
                 )
             }
         },
