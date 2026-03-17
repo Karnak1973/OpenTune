@@ -1,0 +1,3 @@
+## 2024-05-14 - Dynamic Accessible Labels on Clickable Toggles
+**Learning:** For toggle-like UI elements built using basic components like `Icon` and `Modifier.clickable` (where you switch state like muted/unmuted), setting `contentDescription = null` on the `Icon` and passing a dynamically updated `onClickLabel` to `.clickable()` prevents double-announcements and ensures the actual interactive area announces the correct context based on the state.
+**Action:** Use `onClickLabel` with `stringResource()` directly on `.clickable` for dynamic interactive elements while keeping the inner static icon's `contentDescription` null.
