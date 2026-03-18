@@ -84,7 +84,9 @@ inline fun <reified T : Enum<T>> SortHeader(
                                         R.drawable.radio_button_unchecked
                                     },
                                 ),
-                            contentDescription = null,
+                            contentDescription = stringResource(
+                                if (sortType == type) R.string.selected else R.string.unselected
+                            ),
                         )
                     },
                     onClick = {
@@ -98,6 +100,9 @@ inline fun <reified T : Enum<T>> SortHeader(
         if (sortType != PlaylistSongSortType.CUSTOM && showDescending == true) {
             ResizableIconButton(
                 icon = if (sortDescending) R.drawable.arrow_downward else R.drawable.arrow_upward,
+                contentDescription = stringResource(
+                    if (sortDescending) R.string.sort_order_descending else R.string.sort_order_ascending
+                ),
                 color = MaterialTheme.colorScheme.primary,
                 modifier =
                     Modifier
