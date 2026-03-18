@@ -1,0 +1,3 @@
+## 2024-05-19 - Missing ARIA Labels in Custom Reusable Buttons
+**Learning:** Found that custom Compose wrapper components acting as interactive buttons (like `ResizableIconButton`) had `contentDescription = null` hardcoded. When they are used for functional toggles (e.g. descending/ascending sort direction), they lack necessary context for screen readers.
+**Action:** Always ensure that reusable custom wrapper UI components (like Icon buttons and Images) expose an optional `contentDescription: String?` parameter, passing it to the internal Image/Icon component to enable adequate accessibility support. Also, remember to review their call sites (like `SortHeader.kt`) to provide meaningful string resources when these components are used.
