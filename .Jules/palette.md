@@ -1,0 +1,4 @@
+
+## 2025-02-23 - Dynamic Screen Reader Announcements for Interactive Compose Buttons
+**Learning:** In OpenTune's Compose UI, interactive buttons constructed using `Box` wrappers around `Image`/`Icon` frequently lack accessibility labels. Furthermore, elements like the "Download" or "Like" buttons have multiple visual states (e.g., liked vs. not liked, downloading vs. downloaded) that must be dynamically conveyed to screen readers. For components without a dedicated `contentDescription` parameter (like `CircularProgressIndicator`), `Modifier.semantics { contentDescription = ... }` must be used.
+**Action:** When adding accessibility to multi-state buttons in OpenTune, always use dynamic string resources (e.g., `stringResource(if (isLiked) R.string.action_remove_like else R.string.action_like)`) on the inner icon or through a `semantics` modifier to ensure accurate and context-aware announcements.

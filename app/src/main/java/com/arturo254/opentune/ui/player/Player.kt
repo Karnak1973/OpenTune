@@ -80,6 +80,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
@@ -925,7 +927,11 @@ fun BottomSheetPlayer(
                                     R.drawable.favorite
                                 else R.drawable.favorite_border
                             ),
-                            contentDescription = null,
+                            contentDescription = stringResource(
+                                if (currentSong?.song?.liked == true)
+                                    R.string.action_remove_like
+                                else R.string.action_like
+                            ),
                             colorFilter = ColorFilter.tint(
                                 if (currentSong?.song?.liked == true)
                                     MaterialTheme.colorScheme.error
@@ -985,7 +991,7 @@ fun BottomSheetPlayer(
                             Download.STATE_COMPLETED -> {
                                 Image(
                                     painter = painterResource(R.drawable.offline),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.remove_download),
                                     colorFilter = ColorFilter.tint(iconButtonColor),
                                     modifier = Modifier
                                         .align(Alignment.Center)
@@ -993,10 +999,12 @@ fun BottomSheetPlayer(
                                 )
                             }
                             Download.STATE_QUEUED, Download.STATE_DOWNLOADING -> {
+                                val downloadingText = stringResource(R.string.downloading)
                                 CircularProgressIndicator(
                                     modifier = Modifier
                                         .align(Alignment.Center)
-                                        .size(20.dp),
+                                        .size(20.dp)
+                                        .semantics { contentDescription = downloadingText },
                                     strokeWidth = 2.dp,
                                     color = iconButtonColor
                                 )
@@ -1004,7 +1012,7 @@ fun BottomSheetPlayer(
                             else -> {
                                 Image(
                                     painter = painterResource(R.drawable.download),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.download),
                                     colorFilter = ColorFilter.tint(iconButtonColor),
                                     modifier = Modifier
                                         .align(Alignment.Center)
@@ -1039,7 +1047,7 @@ fun BottomSheetPlayer(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.more_options),
                             tint = iconButtonColor,
                             modifier = Modifier
                                 .align(Alignment.Center)
