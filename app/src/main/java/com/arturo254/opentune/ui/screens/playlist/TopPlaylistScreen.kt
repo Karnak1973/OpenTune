@@ -288,7 +288,7 @@ fun TopPlaylistScreen(
                                                     ) {
                                                         Icon(
                                                             painter = painterResource(R.drawable.offline),
-                                                            contentDescription = null,
+                                                            contentDescription = stringResource(R.string.remove_download),
                                                         )
                                                     }
                                                 }
@@ -337,7 +337,7 @@ fun TopPlaylistScreen(
                                                     ) {
                                                         Icon(
                                                             painter = painterResource(R.drawable.download),
-                                                            contentDescription = null,
+                                                            contentDescription = stringResource(R.string.download),
                                                         )
                                                     }
                                                 }
@@ -352,7 +352,7 @@ fun TopPlaylistScreen(
                                             ) {
                                                 Icon(
                                                     painter = painterResource(R.drawable.queue_music),
-                                                    contentDescription = null,
+                                                    contentDescription = stringResource(R.string.add_to_queue),
                                                 )
                                             }
                                         }
@@ -473,7 +473,7 @@ fun TopPlaylistScreen(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.more_vert),
-                                        contentDescription = null,
+                                        contentDescription = stringResource(R.string.more_options),
                                     )
                                 }
                             },
@@ -575,7 +575,7 @@ fun TopPlaylistScreen(
                         painter = painterResource(
                             if (selection) R.drawable.close else R.drawable.arrow_back
                         ),
-                        contentDescription = null
+                        contentDescription = if (selection) stringResource(R.string.close) else stringResource(R.string.back)
                     )
                 }
             },
@@ -595,7 +595,7 @@ fun TopPlaylistScreen(
                             painter = painterResource(
                                 if (count == wrappedSongs?.size) R.drawable.deselect else R.drawable.select_all
                             ),
-                            contentDescription = null
+                            contentDescription = if (count == wrappedSongs?.size) stringResource(R.string.deselect_all) else stringResource(R.string.select)
                         )
                     }
 
@@ -613,7 +613,7 @@ fun TopPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options)
                         )
                     }
                 } else if (!isSearching) {
@@ -622,7 +622,7 @@ fun TopPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.search),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.search)
                         )
                     }
                 }
