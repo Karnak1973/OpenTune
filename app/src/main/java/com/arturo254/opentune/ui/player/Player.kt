@@ -105,6 +105,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -925,7 +927,9 @@ fun BottomSheetPlayer(
                                     R.drawable.favorite
                                 else R.drawable.favorite_border
                             ),
-                            contentDescription = null,
+                            contentDescription = if (currentSong?.song?.liked == true)
+                                stringResource(R.string.action_remove_like)
+                            else stringResource(R.string.action_like),
                             colorFilter = ColorFilter.tint(
                                 if (currentSong?.song?.liked == true)
                                     MaterialTheme.colorScheme.error
@@ -985,7 +989,7 @@ fun BottomSheetPlayer(
                             Download.STATE_COMPLETED -> {
                                 Image(
                                     painter = painterResource(R.drawable.offline),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.remove_download),
                                     colorFilter = ColorFilter.tint(iconButtonColor),
                                     modifier = Modifier
                                         .align(Alignment.Center)
@@ -993,10 +997,12 @@ fun BottomSheetPlayer(
                                 )
                             }
                             Download.STATE_QUEUED, Download.STATE_DOWNLOADING -> {
+                                val downloadingText = context.getString(R.string.downloading)
                                 CircularProgressIndicator(
                                     modifier = Modifier
                                         .align(Alignment.Center)
-                                        .size(20.dp),
+                                        .size(20.dp)
+                                        .semantics { contentDescription = downloadingText },
                                     strokeWidth = 2.dp,
                                     color = iconButtonColor
                                 )
@@ -1004,7 +1010,7 @@ fun BottomSheetPlayer(
                             else -> {
                                 Image(
                                     painter = painterResource(R.drawable.download),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.download),
                                     colorFilter = ColorFilter.tint(iconButtonColor),
                                     modifier = Modifier
                                         .align(Alignment.Center)
@@ -1039,7 +1045,7 @@ fun BottomSheetPlayer(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.more_options_content_desc),
                             tint = iconButtonColor,
                             modifier = Modifier
                                 .align(Alignment.Center)
@@ -1242,7 +1248,7 @@ fun BottomSheetPlayer(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.skip_previous),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.previous_action),
                         tint = sideButtonContentColor.copy(
                             alpha = if (canSkipPrevious) 1f else 0.5f
                         ),
@@ -1313,7 +1319,7 @@ fun BottomSheetPlayer(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.skip_next),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.next_action),
                         tint = sideButtonContentColor.copy(
                             alpha = if (canSkipNext) 1f else 0.5f
                         ),
