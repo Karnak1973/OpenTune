@@ -198,7 +198,7 @@ fun Queue(
             icon = {
                 Icon(
                     painter = painterResource(R.drawable.info),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.info_title),
                 )
             },
             confirmButton = {
@@ -286,7 +286,7 @@ fun Queue(
                     Icon(
                         painter = painterResource(R.drawable.expand_less),
                         tint = onBackgroundColor,
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.collapse),
                     )
                 }
             }
@@ -443,7 +443,7 @@ fun Queue(
                                             ) {
                                                 Icon(
                                                     painter = painterResource(R.drawable.drag_handle),
-                                                    contentDescription = null,
+                                                    contentDescription = stringResource(R.string.action_drag_handle),
                                                 )
                                             }
                                         }
@@ -464,7 +464,7 @@ fun Queue(
                                         ) {
                                             Icon(
                                                 painter = painterResource(R.drawable.more_vert),
-                                                contentDescription = null,
+                                                contentDescription = stringResource(R.string.more_options),
                                                 tint = LocalContentColor.current,
                                             )
                                         }
@@ -549,7 +549,7 @@ fun Queue(
                                     ) {
                                         Icon(
                                             painter = painterResource(R.drawable.playlist_play),
-                                            contentDescription = null,
+                                            contentDescription = stringResource(R.string.action_playlist_play),
                                         )
                                     }
                                     IconButton(
@@ -562,7 +562,7 @@ fun Queue(
                                     ) {
                                         Icon(
                                             painter = painterResource(R.drawable.queue_music),
-                                            contentDescription = null,
+                                            contentDescription = stringResource(R.string.add_to_queue),
                                         )
                                     }
                                 },
@@ -635,7 +635,7 @@ fun Queue(
                         ) {
                             Icon(
                                 painter = painterResource(if (locked) R.drawable.lock else R.drawable.lock_open),
-                                contentDescription = null,
+                                contentDescription = stringResource(if (locked) R.string.action_unlock_queue else R.string.action_lock_queue),
                             )
                         }
                     }
@@ -680,7 +680,7 @@ fun Queue(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.close),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.close),
                         )
                     }
                     Text(
@@ -711,7 +711,7 @@ fun Queue(
                                         R.drawable.select_all
                                     },
                                 ),
-                            contentDescription = null,
+                            contentDescription = stringResource(if (count == mutableQueueWindows.size) R.string.action_deselect_all else R.string.select),
                         )
                     }
 
@@ -732,7 +732,7 @@ fun Queue(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.more_options),
                             tint = LocalContentColor.current,
                         )
                     }
@@ -778,14 +778,14 @@ fun Queue(
             ) {
                 Icon(
                     painter = painterResource(R.drawable.shuffle),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.shuffle),
                     modifier = Modifier.alpha(if (shuffleModeEnabled) 1f else 0.5f),
                 )
             }
 
             Icon(
                 painter = painterResource(R.drawable.expand_more),
-                contentDescription = null,
+                contentDescription = stringResource(R.string.expand),
                 modifier = Modifier.align(Alignment.Center),
             )
 
@@ -802,7 +802,7 @@ fun Queue(
                                 else -> throw IllegalStateException()
                             },
                         ),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.repeat),
                     modifier = Modifier.alpha(if (repeatMode == Player.REPEAT_MODE_OFF) 0.5f else 1f),
                 )
             }
@@ -862,7 +862,7 @@ fun ItemWithGlowingIcon() {
             Box {
                 Icon(
                     painter = painterResource(R.drawable.ia_icon),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.similar_content),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
                         .size(30.dp)
