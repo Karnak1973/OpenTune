@@ -526,6 +526,12 @@
     <string name="language">Application language</string>
     <string name="selection_mode_active">Active selection mode</string>
 
+    <!-- Queue Actions -->
+    <string name="action_drag_handle">Reorder</string>
+    <string name="action_deselect_all">Deselect all</string>
+    <string name="action_lock_queue">Lock queue</string>
+    <string name="action_unlock_queue">Unlock queue</string>
+    <string name="action_playlist_play">Play next</string>
 
     <!-- Avatar Selection -->
     <string name="avatar_selection">Avatar Selection</string>

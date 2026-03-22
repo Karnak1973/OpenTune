@@ -1,0 +1,3 @@
+## 2024-03-24 - [Android Icon Content Descriptions]
+**Learning:** In Jetpack Compose, when multiple Icon components are used as interactive buttons within a complex UI component like a media Queue, leaving `contentDescription = null` creates a poor screen reader experience. Hardcoded nulls are often copied and pasted when building large Compose layouts.
+**Action:** Always verify the `contentDescription` parameter for `Icon` and `Image` components, ensuring they are populated with localized `stringResource(R.string...)` references, and implement dynamic resolution (e.g., `if (locked) R.string.unlock else R.string.lock`) to reflect current interactive state accurately. Ensure the corresponding definitions exist in `strings.xml`.
