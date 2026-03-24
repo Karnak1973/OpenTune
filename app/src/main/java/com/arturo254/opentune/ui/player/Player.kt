@@ -915,7 +915,9 @@ fun BottomSheetPlayer(
                                 )
                             )
                             .background(textButtonColor)
-                            .clickable {
+                            .clickable(
+                                onClickLabel = if (currentSong?.song?.liked == true) stringResource(R.string.action_remove_like) else stringResource(R.string.action_like)
+                            ) {
                                 playerConnection.toggleLike()
                             }
                     ) {
@@ -943,7 +945,9 @@ fun BottomSheetPlayer(
                             .size(42.dp)
                             .clip(RoundedCornerShape(10.dp))
                             .background(textButtonColor)
-                            .clickable {
+                            .clickable(
+                                onClickLabel = if (download?.state == Download.STATE_COMPLETED) stringResource(R.string.remove_download) else stringResource(R.string.download)
+                            ) {
                                 when (download?.state) {
                                     Download.STATE_COMPLETED -> {
                                         DownloadService.sendRemoveDownload(
@@ -1025,7 +1029,9 @@ fun BottomSheetPlayer(
                                 )
                             )
                             .background(textButtonColor)
-                            .clickable {
+                            .clickable(
+                                onClickLabel = stringResource(R.string.more_options)
+                            ) {
                                 menuState.show {
                                     PlayerMenu(
                                         mediaMetadata = mediaMetadata,
@@ -1233,6 +1239,7 @@ fun BottomSheetPlayer(
                         .background(sideButtonColor)
                         .clickable(
                             enabled = canSkipPrevious,
+                            onClickLabel = stringResource(R.string.previous_action),
                             indication = null,
                             interactionSource = backInteractionSource
                         ) {
@@ -1260,6 +1267,7 @@ fun BottomSheetPlayer(
                         .clip(RoundedCornerShape(50))
                         .background(textButtonColor)
                         .clickable(
+                            onClickLabel = if (isPlaying) stringResource(R.string.pause_action) else stringResource(R.string.play_action),
                             indication = null,
                             interactionSource = playPauseInteractionSource
                         ) {
@@ -1304,6 +1312,7 @@ fun BottomSheetPlayer(
                         .background(sideButtonColor)
                         .clickable(
                             enabled = canSkipNext,
+                            onClickLabel = stringResource(R.string.next_action),
                             indication = null,
                             interactionSource = nextInteractionSource
                         ) {
