@@ -39,6 +39,7 @@ fun ResizableIconButton(
     color: Color = MaterialTheme.colorScheme.onSurface,
     enabled: Boolean = true,
     indication: Indication? = null,
+    contentDescription: String? = null,
     onClick: () -> Unit = {},
 ) {
     Image(
@@ -50,6 +51,8 @@ fun ResizableIconButton(
                 indication = indication ?: ripple(bounded = false),
                 interactionSource = remember { MutableInteractionSource() },
                 enabled = enabled,
+                onClickLabel = contentDescription,
+                role = Role.Button,
                 onClick = onClick,
             )
             .alpha(if (enabled) 1f else 0.5f),
