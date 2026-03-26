@@ -22,6 +22,7 @@ import com.arturo254.opentune.ui.menu.ArtistMenu
 import com.arturo254.opentune.ui.menu.PlaylistMenu
 import com.arturo254.opentune.ui.menu.YouTubePlaylistMenu
 import kotlinx.coroutines.CoroutineScope
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun LibraryArtistListItem(
@@ -46,7 +47,7 @@ fun LibraryArtistListItem(
         ) {
             Icon(
                 painter = painterResource(R.drawable.more_vert),
-                contentDescription = null
+                contentDescription = stringResource(R.string.more_options)
             )
         }
     },
@@ -112,7 +113,7 @@ fun LibraryAlbumListItem(
         ) {
             Icon(
                 painter = painterResource(R.drawable.more_vert),
-                contentDescription = null
+                contentDescription = stringResource(R.string.more_options)
             )
         }
     },
@@ -209,7 +210,7 @@ fun LibraryPlaylistListItem(
         ) {
             Icon(
                 painter = painterResource(R.drawable.more_vert),
-                contentDescription = null
+                contentDescription = stringResource(R.string.more_options)
             )
         }
     },
