@@ -638,7 +638,7 @@ fun LocalPlaylistScreen(
                                                         ) {
                                                             Icon(
                                                                 painter = painterResource(R.drawable.more_vert),
-                                                                contentDescription = null,
+                                                                contentDescription = stringResource(R.string.more_options),
                                                             )
                                                         }
 
@@ -789,7 +789,7 @@ fun LocalPlaylistScreen(
                                                         ) {
                                                             Icon(
                                                                 painter = painterResource(R.drawable.more_vert),
-                                                                contentDescription = null,
+                                                                contentDescription = stringResource(R.string.more_options),
                                                             )
                                                         }
                                                         if (sortType == PlaylistSongSortType.CUSTOM && !locked && !selection && !isSearching) {
@@ -978,7 +978,7 @@ fun LocalPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options)
                         )
                     }
                 } else if (!isSearching) {
@@ -1005,7 +1005,7 @@ fun LocalPlaylistScreen(
                         ) {
                             Icon(
                                 painter = painterResource(R.drawable.more_vert),
-                                contentDescription = null
+                                contentDescription = stringResource(R.string.more_options)
                             )
                         }
                     }

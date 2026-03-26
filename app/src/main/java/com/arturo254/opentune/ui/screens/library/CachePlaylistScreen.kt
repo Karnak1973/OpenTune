@@ -263,7 +263,7 @@ fun CachePlaylistScreen(
                             }) {
                                 Icon(
                                     painter = painterResource(R.drawable.more_vert),
-                                    contentDescription = null
+                                    contentDescription = stringResource(R.string.more_options)
                                 )
                             }
                         },
@@ -407,7 +407,7 @@ fun CachePlaylistScreen(
                     }) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options)
                         )
                     }
                 } else if (!isSearching) {
