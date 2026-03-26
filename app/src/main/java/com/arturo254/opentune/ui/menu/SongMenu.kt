@@ -249,7 +249,7 @@ fun SongMenu(
                 Icon(
                     painter = painterResource(if (song.song.liked) R.drawable.favorite else R.drawable.favorite_border),
                     tint = if (song.song.liked) MaterialTheme.colorScheme.error else LocalContentColor.current,
-                    contentDescription = null,
+                    contentDescription = if (song.song.liked) stringResource(R.string.action_remove_like) else stringResource(R.string.action_like),
                 )
             }
         },
