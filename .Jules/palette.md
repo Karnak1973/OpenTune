@@ -1,0 +1,3 @@
+## 2025-03-27 - TopAppBar & Icon Actions Accessibility
+**Learning:** Standalone interactive icon buttons (especially those used in TopAppBars or list item trailing actions like 'More options') often default to `contentDescription = null` when copied or auto-completed. This creates significant accessibility barriers, as screen readers will skip them or read them as "unlabelled button".
+**Action:** When adding or reviewing `IconButton`s containing `Icon`s, always explicitly provide a `contentDescription`. For multi-state icons (like select/deselect all or back/close), use a conditional `stringResource` corresponding to the active `painterResource`.
