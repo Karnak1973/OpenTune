@@ -1,0 +1,3 @@
+## 2024-05-24 - Missing accessibility labels on Floating Action Buttons
+**Learning:** The `HideOnScrollFAB` wrapper component swallowed accessibility properties by hardcoding `contentDescription = null` for its inner `Icon`. As a result, primary screen actions (like Shuffle or Create Playlist) were completely invisible to screen readers across 6 different major screens.
+**Action:** When creating reusable Compose wrappers for interactive elements (like FABs or IconButtons), always expose a `contentDescription` parameter and pass it to the inner visual element to prevent breaking screen reader accessibility.
