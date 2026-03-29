@@ -1,0 +1,3 @@
+## 2024-05-14 - Replace contentDescription = null for more_vert
+**Learning:** In OpenTune, the more_vert icon (three dots / More options) is used across many components (Library, Playlists, Player, Albums, etc.) usually as an icon-only button inside an `IconButton`. Passing `contentDescription = null` hides it from screen readers, leaving users with no context on what the button does.
+**Action:** Replace `contentDescription = null` with `contentDescription = stringResource(R.string.more_options)` for `R.drawable.more_vert` icons within interactive buttons to improve a11y across the entire app. Ensure `import androidx.compose.ui.res.stringResource` is present in these files.
