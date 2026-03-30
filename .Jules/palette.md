@@ -1,0 +1,3 @@
+## 2025-05-18 - Missing contentDescription on generic Wrapper components
+**Learning:** Generic Compose wrapper components like `ResizableIconButton` or `NavigationTitle` often hardcode `contentDescription = null` internally, breaking screen reader announcements even if the component logically behaves as an interactive button or navigational element.
+**Action:** Always modify the signature of such generic wrappers to accept `contentDescription: String? = null` and pass it down to their inner `Icon` or `Image` elements, enabling call-sites (e.g., `SortHeader`) to provide meaningful accessibility labels.

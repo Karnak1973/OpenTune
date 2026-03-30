@@ -666,4 +666,7 @@
     <string name="sleep_timer_desc">Schedule automatic shutdown</string>
 
 
+    <!-- Accessibility Labels -->
+    <string name="desc_sort_order">Change sort direction</string>
+    <string name="desc_navigate_forward">Navigate forward</string>
 </resources>
