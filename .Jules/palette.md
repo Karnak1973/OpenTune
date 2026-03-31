@@ -1,0 +1,4 @@
+
+## 2026-03-31 - Reusable Component Accessibility Pattern
+**Learning:** When building custom interactive components like `ResizableIconButton` that wrap standard Compose elements (e.g., `Image`), hardcoding `contentDescription = null` inside the wrapper effectively hides the component from screen readers. Because the component is interactive (it has a `.clickable` modifier), the lack of an accessibility label means users relying on assistive technology hear nothing when navigating to it.
+**Action:** Reusable wrapper components for interactive elements must accept a `contentDescription: String?` parameter. To avoid double announcements, set the inner `Image` or `Icon`'s `contentDescription` to `null`, and pass the provided parameter directly to the `onClickLabel` property of the `.clickable` modifier on the parent container.
