@@ -1,0 +1,4 @@
+
+## 2024-05-18 - Accessibility Labels for Dynamic State Icons (Sort Direction)
+**Learning:** For UI elements whose state dictates both their visual icon and their action (like ascending/descending sort buttons), standard screen readers won't infer their meaning from the shape alone. Missing these accessibility labels makes it impossible for screen reader users to know the current sorting direction.
+**Action:** When creating wrapper icon components (like `ResizableIconButton`), ensure an optional `contentDescription` parameter exists and is properly routed to `onClickLabel` in the `Modifier.clickable()`. Provide dynamically localized string resources (e.g., `stringResource(if (descending) R.string.sort_descending else R.string.sort_ascending)`) to these wrapper components so screen reader announcements reflect real-time state.
