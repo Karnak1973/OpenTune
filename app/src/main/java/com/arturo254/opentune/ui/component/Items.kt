@@ -56,6 +56,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -358,14 +360,17 @@ fun SongListItem(
                                 .padding(end = 2.dp),
                     )
 
-                STATE_QUEUED, STATE_DOWNLOADING ->
+                STATE_QUEUED, STATE_DOWNLOADING -> {
+                    val loadingString = stringResource(R.string.loading)
                     CircularProgressIndicator(
                         strokeWidth = 2.dp,
                         modifier =
                             Modifier
                                 .size(16.dp)
-                                .padding(end = 2.dp),
+                                .padding(end = 2.dp)
+                                .semantics { contentDescription = loadingString },
                     )
+                }
 
                 else -> {}
             }
@@ -501,12 +506,16 @@ fun SongGridItem(
                         .padding(end = 2.dp)
                 )
 
-                STATE_QUEUED, STATE_DOWNLOADING -> CircularProgressIndicator(
-                    strokeWidth = 2.dp,
-                    modifier = Modifier
-                        .size(16.dp)
-                        .padding(end = 2.dp)
-                )
+                STATE_QUEUED, STATE_DOWNLOADING -> {
+                    val loadingString = stringResource(R.string.loading)
+                    CircularProgressIndicator(
+                        strokeWidth = 2.dp,
+                        modifier = Modifier
+                            .size(16.dp)
+                            .padding(end = 2.dp)
+                            .semantics { contentDescription = loadingString }
+                    )
+                }
 
                 else -> {}
             }
@@ -815,14 +824,17 @@ fun AlbumListItem(
                             .padding(end = 2.dp),
                 )
 
-            STATE_DOWNLOADING ->
+            STATE_DOWNLOADING -> {
+                val loadingString = stringResource(R.string.loading)
                 CircularProgressIndicator(
                     strokeWidth = 2.dp,
                     modifier =
                         Modifier
                             .size(16.dp)
-                            .padding(end = 2.dp),
+                            .padding(end = 2.dp)
+                            .semantics { contentDescription = loadingString },
                 )
+            }
 
             else -> {}
         }
@@ -949,14 +961,17 @@ fun AlbumGridItem(
                             .padding(end = 2.dp),
                 )
 
-            STATE_DOWNLOADING ->
+            STATE_DOWNLOADING -> {
+                val loadingString = stringResource(R.string.loading)
                 CircularProgressIndicator(
                     strokeWidth = 2.dp,
                     modifier =
                         Modifier
                             .size(16.dp)
-                            .padding(end = 2.dp),
+                            .padding(end = 2.dp)
+                            .semantics { contentDescription = loadingString },
                 )
+            }
 
             else -> {}
         }
@@ -1433,14 +1448,17 @@ fun YouTubeListItem(
                                 .padding(end = 2.dp),
                     )
 
-                STATE_QUEUED, STATE_DOWNLOADING ->
+                STATE_QUEUED, STATE_DOWNLOADING -> {
+                    val loadingString = stringResource(R.string.loading)
                     CircularProgressIndicator(
                         strokeWidth = 2.dp,
                         modifier =
                             Modifier
                                 .size(16.dp)
-                                .padding(end = 2.dp),
+                                .padding(end = 2.dp)
+                                .semantics { contentDescription = loadingString },
                     )
+                }
 
                 else -> {}
             }
@@ -1606,14 +1624,17 @@ fun YouTubeGridItem(
                                 .padding(end = 2.dp),
                     )
 
-                STATE_DOWNLOADING ->
+                STATE_DOWNLOADING -> {
+                    val loadingString = stringResource(R.string.loading)
                     CircularProgressIndicator(
                         strokeWidth = 2.dp,
                         modifier =
                             Modifier
                                 .size(16.dp)
-                                .padding(end = 2.dp),
+                                .padding(end = 2.dp)
+                                .semantics { contentDescription = loadingString },
                     )
+                }
 
                 else -> {}
             }
