@@ -1,0 +1,3 @@
+## 2024-05-24 - Sort Order Button Accessibility
+**Learning:** Icon-only toggle buttons (like sort direction arrows) without accessibility labels are invisible to screen readers, making it difficult for users to understand the current sort state or what the button does.
+**Action:** When creating or modifying reusable wrapper components for `IconButton` or `Image` that use `Modifier.clickable`, always expose an optional `contentDescription` parameter. Pass this parameter to `onClickLabel` of the `clickable` modifier and keep the inner `contentDescription` as `null` to avoid double announcements. Update call sites to pass dynamic string resources reflecting the button's state (e.g., "Sort descending" vs. "Sort ascending").
