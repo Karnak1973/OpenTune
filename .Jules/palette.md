@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility improvements for "More Options" icon
+**Learning:** Found multiple instances of `R.drawable.more_vert` icons wrapped in an `IconButton` where `contentDescription` is explicitly set to `null` or the `IconButton` wrapper is missing an ARIA-like label. Since `more_options` string resource exists in the codebase (`R.string.more_options_content_desc` or `R.string.more_options`), it should be used to provide screen readers context.
+**Action:** Replace `contentDescription = null` with `stringResource(R.string.more_options)` for the "More options" vertical ellipsis icon (`R.drawable.more_vert`) inside interactive elements like `IconButton`.
