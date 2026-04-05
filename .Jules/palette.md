@@ -1,0 +1,3 @@
+## 2024-05-15 - Missing Accessibility Labels on "More Options" Icons
+**Learning:** Found an accessibility issue where the "More Options" vertical ellipsis (`R.drawable.more_vert`) inside interactive buttons (`IconButton`) has `contentDescription = null` in many places (e.g., `HomeScreen.kt`). While they might be part of list items, because they are inside a distinct interactive element (`IconButton`), they need their own `contentDescription` so screen readers can announce them correctly. The string resource `R.string.more_options` already exists for this purpose.
+**Action:** When creating `IconButton`s containing `Icon` components, make sure the `Icon` has a descriptive `contentDescription` (like `stringResource(R.string.more_options)`) instead of `null`.
