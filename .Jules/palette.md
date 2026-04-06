@@ -1,0 +1,3 @@
+## 2024-04-06 - Improve accessibility for More Options icon buttons
+**Learning:** Found that many more_vert (vertical ellipsis) icons lack descriptive contentDescriptions, being set to null inside IconButtons, which causes screen readers to announce them as 'unlabeled button'. Since OpenTune makes extensive use of the more_vert icon for revealing context menus, ensuring proper labeling significantly improves the experience for visually impaired users.
+**Action:** Replace contentDescription = null with contentDescription = stringResource(R.string.more_options) for more_vert icons wrapped in interactive containers.
