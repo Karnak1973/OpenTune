@@ -1,0 +1,4 @@
+
+## 2024-05-24 - Accessibility Labels on Custom Wrapper Components
+**Learning:** Custom Compose wrapper components that encapsulate interactive UI (like `ResizableIconButton` wrapping an `Image` with a `.clickable` modifier) often lose their accessibility semantics because the default component's parameter (e.g. `contentDescription`) is not exposed to the caller. Adding `contentDescription = null` to the inner image prevents duplicate reading, but then the button remains unannounced entirely if `onClickLabel` is missing.
+**Action:** When creating or maintaining custom Compose wrappers for interactive elements (like icon buttons), always expose a `contentDescription: String?` parameter. Crucially, pass this as the `onClickLabel` property to the outer `.clickable(...)` container rather than the inner visual element (e.g., `Image`/`Icon`) to ensure screen readers correctly read out the component's action without double-announcements.
