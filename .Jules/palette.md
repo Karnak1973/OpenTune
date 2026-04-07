@@ -1,0 +1,4 @@
+
+## 2025-03-09 - Jetpack Compose Reusable Button Accessibility
+**Learning:** Reusable button wrappers in Jetpack Compose (like `ResizableIconButton`) often wrap an `Image` or `Icon` inside a `.clickable` modifier but omit the `contentDescription` parameter. This omission propagates an accessibility issue to every call-site, where screen readers either announce nothing or fall back to confusing internal semantics.
+**Action:** When auditing custom Compose components, ensure all generic interactive wrappers expose a nullable `contentDescription` parameter. Crucially, pass this parameter to the `onClickLabel` of the `.clickable` modifier and explicitly set the inner `Image`/`Icon`'s `contentDescription` to `null` to prevent double-announcement bugs and ensure crisp, context-aware screen reader descriptions.
