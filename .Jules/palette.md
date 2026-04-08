@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility parameter application in Composable wrappers
+**Learning:** Adding a `contentDescription` parameter to a reusable Composable wrapper (like `ResizableIconButton`) requires careful application. If passed directly to the `Modifier.clickable(onClickLabel = ...)` while the inner `Image(contentDescription = null)` remains `null`, screen readers read the action but may still initially announce "Unlabelled button", and automated scanners flag it as unlabelled.
+**Action:** When adding accessibility labels to Icon/Image wrappers, pass the semantic parameter directly to the inner `Image(contentDescription = ...)` to serve as the primary label, or clearly separate `contentDescription` from `onClickLabel` parameters.
