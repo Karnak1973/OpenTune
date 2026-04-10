@@ -62,6 +62,7 @@ import com.arturo254.opentune.models.toMediaMetadata
 import com.arturo254.opentune.playback.queues.ListQueue
 import com.arturo254.opentune.playback.queues.YouTubeQueue
 import com.arturo254.opentune.ui.component.ChipsRow
+import com.arturo254.opentune.ui.component.EmptyPlaceholder
 import com.arturo254.opentune.ui.component.HideOnScrollFAB
 import com.arturo254.opentune.ui.component.IconButton
 import com.arturo254.opentune.ui.component.LocalMenuState
@@ -205,6 +206,24 @@ fun HistoryScreen(
                         }
                     }
                 )
+            }
+
+            if (historySource == HistorySource.REMOTE && filteredRemoteContent?.isEmpty() == true) {
+                item {
+                    EmptyPlaceholder(
+                        icon = R.drawable.history,
+                        text = stringResource(R.string.history_empty)
+                    )
+                }
+            }
+
+            if (historySource == HistorySource.LOCAL && wrappedItems.isEmpty()) {
+                item {
+                    EmptyPlaceholder(
+                        icon = R.drawable.history,
+                        text = stringResource(R.string.history_empty)
+                    )
+                }
             }
 
             if (historySource == HistorySource.REMOTE && isLoggedIn) {
