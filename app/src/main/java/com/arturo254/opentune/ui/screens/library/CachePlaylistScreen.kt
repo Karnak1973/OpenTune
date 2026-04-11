@@ -263,7 +263,7 @@ fun CachePlaylistScreen(
                             }) {
                                 Icon(
                                     painter = painterResource(R.drawable.more_vert),
-                                    contentDescription = null
+                                    contentDescription = stringResource(R.string.more_options_content_desc)
                                 )
                             }
                         },
@@ -373,7 +373,7 @@ fun CachePlaylistScreen(
                         painter = painterResource(
                             if (selection) R.drawable.close else R.drawable.arrow_back
                         ),
-                        contentDescription = null
+                        contentDescription = stringResource(if (selection) R.string.close else R.string.back)
                     )
                 }
             },
@@ -391,7 +391,7 @@ fun CachePlaylistScreen(
                             painter = painterResource(
                                 if (count == wrappedSongs.size) R.drawable.deselect else R.drawable.select_all
                             ),
-                            contentDescription = null
+                            contentDescription = stringResource(if (count == wrappedSongs.size) R.string.deselect else R.string.select)
                         )
                     }
 
@@ -407,14 +407,14 @@ fun CachePlaylistScreen(
                     }) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options_content_desc)
                         )
                     }
                 } else if (!isSearching) {
                     IconButton(onClick = { isSearching = true }) {
                         Icon(
                             painter = painterResource(R.drawable.search),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.search)
                         )
                     }
                 }
