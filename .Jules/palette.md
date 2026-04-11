@@ -1,0 +1,3 @@
+## 2024-05-18 - ResizableIconButton accessibility
+**Learning:** The custom `ResizableIconButton` wrapper component is missing the `contentDescription` parameter. It forces its internal Image `contentDescription` to null and misses providing accessibility via `onClickLabel` in the `.clickable` modifier. This breaks screen reader announcements for places where it's used (like `SortHeader`).
+**Action:** Add an optional `contentDescription: String? = null` to `ResizableIconButton`, pass it as `onClickLabel` to the `.clickable` modifier, and update call-sites (like in `SortHeader`) to provide meaningful descriptions for actions like sort ordering.
