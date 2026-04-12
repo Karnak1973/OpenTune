@@ -935,7 +935,11 @@ class MainActivity : ComponentActivity() {
                                                             R.drawable.search
                                                         },
                                                     ),
-                                                    contentDescription = null,
+                                                    contentDescription = stringResource(
+                                                        if (active ||
+                                                            !navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route }
+                                                        ) R.string.back else R.string.search
+                                                    ),
                                                 )
                                             }
                                         },
@@ -952,7 +956,7 @@ class MainActivity : ComponentActivity() {
                                                         ) {
                                                             Icon(
                                                                 painter = painterResource(R.drawable.close),
-                                                                contentDescription = null,
+                                                                contentDescription = stringResource(R.string.clear),
                                                             )
                                                         }
                                                     }
