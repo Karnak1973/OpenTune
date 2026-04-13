@@ -1,0 +1,4 @@
+
+## 2024-04-13 - Add Accessible Labels to Standalone Icons
+**Learning:** Found multiple instances where the "More options" vertical ellipsis icon (`R.drawable.more_vert`) inside standard `IconButton`s lacked an accessibility label (`contentDescription = null`). Because `IconButton` does not expose an accessible label parameter, the inner `Icon` must provide it. This prevents screen readers from understanding what the interactive element does, causing poor user experience for visually impaired users.
+**Action:** When adding or modifying interactive icon-only buttons (like `IconButton` containing an `Icon` without text), ensure that the inner `Icon` uses a descriptive `contentDescription` via `stringResource()` (e.g., `R.string.more_options_content_desc`) instead of `null`. Check other identical instances across the codebase to ensure consistency in the experience.
