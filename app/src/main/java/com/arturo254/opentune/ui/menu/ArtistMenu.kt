@@ -69,7 +69,7 @@ fun ArtistMenu(
                 Icon(
                     painter = painterResource(if (artist.artist.bookmarkedAt != null) R.drawable.favorite else R.drawable.favorite_border),
                     tint = if (artist.artist.bookmarkedAt != null) MaterialTheme.colorScheme.error else LocalContentColor.current,
-                    contentDescription = null,
+                    contentDescription = stringResource(if (artist.artist.bookmarkedAt != null) R.string.action_remove_bookmark else R.string.action_bookmark),
                 )
             }
         },
