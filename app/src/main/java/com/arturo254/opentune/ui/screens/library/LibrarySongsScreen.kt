@@ -63,6 +63,7 @@ import com.arturo254.opentune.ui.menu.SelectionSongMenu
 import com.arturo254.opentune.ui.menu.SongMenu
 import com.arturo254.opentune.ui.utils.ItemWrapper
 import com.arturo254.opentune.utils.rememberEnumPreference
+import com.arturo254.opentune.ui.component.EmptyPlaceholder
 import com.arturo254.opentune.utils.rememberPreference
 import com.arturo254.opentune.viewmodels.LibrarySongsViewModel
 
@@ -254,6 +255,16 @@ fun LibrarySongsScreen(
                             )
                         }
                     }
+                }
+            }
+
+            if (wrappedSongs.isEmpty()) {
+                item {
+                    EmptyPlaceholder(
+                        icon = R.drawable.music_note,
+                        text = stringResource(R.string.library_song_empty),
+                        modifier = Modifier.animateItem()
+                    )
                 }
             }
 
