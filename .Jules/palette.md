@@ -1,0 +1,3 @@
+## 2024-05-18 - Accessibility: Dynamic `contentDescription` for State-dependent Icons
+**Learning:** In Jetpack Compose, when an icon-only button (e.g., `IconButton`) changes its icon based on state (e.g., toggling between a back arrow and a close button, or a select all and deselect all button), its `contentDescription` must also be dynamically updated using a `stringResource` within conditional logic to accurately reflect the current action to screen readers.
+**Action:** Always provide dynamically updated `contentDescription` strings for state-dependent icons, ensuring a `R.string.*` resource is available for each state, rather than leaving them `null`.
