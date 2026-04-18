@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 fun ResizableIconButton(
     @DrawableRes icon: Int,
     modifier: Modifier = Modifier,
+    contentDescription: String? = null,
     color: Color = MaterialTheme.colorScheme.onSurface,
     enabled: Boolean = true,
     indication: Indication? = null,
@@ -50,6 +51,7 @@ fun ResizableIconButton(
                 indication = indication ?: ripple(bounded = false),
                 interactionSource = remember { MutableInteractionSource() },
                 enabled = enabled,
+                onClickLabel = contentDescription,
                 onClick = onClick,
             )
             .alpha(if (enabled) 1f else 0.5f),
