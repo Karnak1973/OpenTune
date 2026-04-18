@@ -1,0 +1,3 @@
+## 2024-05-24 - Interactive Icon Component Accessibility
+**Learning:** When creating custom interactive icons or image components (like `ResizableIconButton`) in Compose, using `.clickable` and passing the accessibility label to the `onClickLabel` property of the `.clickable` modifier, while leaving the inner `Image`'s `contentDescription` as `null`, prevents double announcements and ensures screen readers correctly interpret the element as an interactive button with the provided label.
+**Action:** When wrapping an `Image` or `Icon` inside a clickable container, expose a `contentDescription` parameter on the wrapper, map it to `onClickLabel` in the `.clickable` modifier, and set the inner element's `contentDescription` to null.
