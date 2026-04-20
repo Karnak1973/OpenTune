@@ -431,7 +431,7 @@ fun HomeScreen(
                                     ) {
                                         Icon(
                                             painter = painterResource(R.drawable.more_vert),
-                                            contentDescription = null
+                                            contentDescription = stringResource(R.string.more_options_content_desc)
                                         )
                                     }
                                 },
@@ -506,7 +506,7 @@ fun HomeScreen(
                                         .build(),
                                     placeholder = painterResource(id = R.drawable.person),
                                     error = painterResource(id = R.drawable.person),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.account),
                                     contentScale = ContentScale.Crop,
                                     modifier = Modifier
                                         .size(ListThumbnailSize)
@@ -515,7 +515,7 @@ fun HomeScreen(
                             } else {
                                 Icon(
                                     painter = painterResource(id = R.drawable.person),
-                                    contentDescription = null,
+                                    contentDescription = stringResource(R.string.account),
                                     modifier = Modifier.size(ListThumbnailSize)
                                 )
                             }
