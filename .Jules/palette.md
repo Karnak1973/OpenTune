@@ -1,0 +1,4 @@
+## 2024-05-19 - Adding Dynamic Content Description to ResizableIconButton
+
+**Learning:** When creating wrapper components in Jetpack Compose around primitive interactive elements like `Image` or `Icon` to create custom buttons (like `ResizableIconButton`), you must expose a `contentDescription` parameter to allow dynamic, context-aware accessibility labels for screen readers. Defaulting to `null` on the inner primitive breaks accessibility, especially for dynamic toggle buttons.
+**Action:** When implementing new custom UI wrappers for interactive elements or when fixing existing ones (e.g. `ResizableIconButton`), ensure a `contentDescription` argument is present in the constructor, defaults to `null` to maintain backward compatibility, and passes directly to the core visual element. Use state-based `stringResource` when consuming it.
