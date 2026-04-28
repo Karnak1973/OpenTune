@@ -240,7 +240,7 @@ fun HistoryScreen(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.more_vert),
-                                        contentDescription = null
+                                        contentDescription = stringResource(R.string.more_options_content_desc)
                                     )
                                 }
                             },
@@ -309,7 +309,7 @@ fun HistoryScreen(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.more_vert),
-                                        contentDescription = null
+                                        contentDescription = stringResource(R.string.more_options_content_desc)
                                     )
                                 }
                             },
@@ -444,7 +444,7 @@ fun HistoryScreen(
                     painter = painterResource(
                         if (selection) R.drawable.close else R.drawable.arrow_back
                     ),
-                    contentDescription = null
+                    contentDescription = if (selection) stringResource(R.string.close) else stringResource(R.string.back)
                 )
             }
         },
@@ -464,7 +464,7 @@ fun HistoryScreen(
                         painter = painterResource(
                             if (count == wrappedItems.size) R.drawable.deselect else R.drawable.select_all
                         ),
-                        contentDescription = null
+                        contentDescription = if (count == wrappedItems.size) stringResource(R.string.deselect) else stringResource(R.string.select)
                     )
                 }
                 IconButton(
@@ -483,7 +483,7 @@ fun HistoryScreen(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.more_vert),
-                        contentDescription = null
+                        contentDescription = stringResource(R.string.more_options_content_desc)
                     )
                 }
             } else if (!isSearching) {
@@ -492,7 +492,7 @@ fun HistoryScreen(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.search),
-                        contentDescription = null
+                        contentDescription = stringResource(R.string.search)
                     )
                 }
             }
