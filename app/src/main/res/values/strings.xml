@@ -116,6 +116,7 @@
     <string name="sync">Sync</string>
     <string name="advanced">Advanced</string>
     <string name="select">Select all</string>
+    <string name="deselect">Deselect</string>
     <string name="like_all">Like all</string>
     <string name="dislike_all">Dislike all</string>
     <string name="tempo_and_pitch">Time and tone</string>
