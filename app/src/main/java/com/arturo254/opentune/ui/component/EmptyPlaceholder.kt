@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 fun EmptyPlaceholder(
     @DrawableRes icon: Int,
     text: String,
+    contentDescription: String? = null,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -32,7 +33,7 @@ fun EmptyPlaceholder(
     ) {
         Image(
             painter = painterResource(icon),
-            contentDescription = null,
+            contentDescription = contentDescription,
             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
             modifier = Modifier.size(64.dp),
         )
