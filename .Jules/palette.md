@@ -1,0 +1,3 @@
+## 2024-05-01 - Content description on custom UI component
+**Learning:** Custom Jetpack Compose wrapper components for Images/Icons (e.g., ResizableIconButton) must expose a `contentDescription` parameter. Pass this parameter directly to the inner `Image` or `Icon`'s `contentDescription` property. Do not rely solely on the `onClickLabel` of the `.clickable` modifier, as screen readers will otherwise announce the action without the core description.
+**Action:** When creating or modifying wrapper components for interactive visual elements, explicitly define and utilize a `contentDescription` parameter to ensure standard accessibility tooling functions properly.
