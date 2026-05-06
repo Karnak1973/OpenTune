@@ -1,0 +1,3 @@
+## 2024-05-19 - Missing ContentDescription on More Options and Back icons
+**Learning:** Across OpenTune, standard icon buttons like "More Options" (`more_vert`) and "Search" / "Back" lack a `contentDescription`. While standard visual cues work for sighted users, screen readers need explicit labels. `stringResource(R.string.more_options)` and `stringResource(R.string.search)`/`stringResource(R.string.back)` should be consistently used instead of `null`. This is a common pattern in Jetpack Compose UI codebases.
+**Action:** When adding standard interactive icon buttons, always provide a semantic string resource instead of `null`.
