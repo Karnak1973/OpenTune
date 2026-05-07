@@ -466,6 +466,8 @@
 
     <string name="backup_description">Create a backup file of your current data</string>
     <string name="restore_description">Recover your data from a backup file</string>
+    <string name="select_all">Select all</string>
+    <string name="deselect_all">Deselect all</string>
     <string name="link_copied">Link Copied</string>
     <string name="redireccion">Redireccion</string>
     <string name="Version">Version</string>

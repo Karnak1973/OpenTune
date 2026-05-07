@@ -1,0 +1,3 @@
+## 2024-05-07 - Add contentDescription to IconButtons
+**Learning:** Found several `IconButton` wrappers around `Icon` components with `contentDescription = null` in OpenTune screens (e.g., `HomeScreen`, `HistoryScreen`). For interactive buttons (like 'more options' ellipsis, 'back', 'search'), TalkBack will read the action without context if the content description is omitted.
+**Action:** Replace `contentDescription = null` with semantic strings (`stringResource(R.string.more_options_content_desc)`, `stringResource(R.string.back)`, etc.) on standalone interactive Icons to ensure screen readers announce their function properly.
