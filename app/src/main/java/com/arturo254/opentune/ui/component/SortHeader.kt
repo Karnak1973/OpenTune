@@ -98,6 +98,7 @@ inline fun <reified T : Enum<T>> SortHeader(
         if (sortType != PlaylistSongSortType.CUSTOM && showDescending == true) {
             ResizableIconButton(
                 icon = if (sortDescending) R.drawable.arrow_downward else R.drawable.arrow_upward,
+                contentDescription = stringResource(R.string.sort_order_content_desc),
                 color = MaterialTheme.colorScheme.primary,
                 modifier =
                     Modifier
