@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing Back Button Content Descriptions
+**Learning:** Found multiple instances where the universal "Back" navigation icon (`R.drawable.arrow_back`) within `TopAppBar`s across various screens (Account, Explore, Login, New Release, Stats) lacked a `contentDescription`. This makes standard back navigation confusing for screen reader users as they are not announced properly.
+**Action:** Always assign `contentDescription = stringResource(R.string.back)` rather than `null` for navigation icons in top app bars across the OpenTune project to ensure screen readers correctly announce the "Back" action.
