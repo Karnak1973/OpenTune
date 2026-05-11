@@ -680,7 +680,7 @@ fun AlbumScreen(
                                 ) {
                                     Icon(
                                         painter = painterResource(R.drawable.more_vert),
-                                        contentDescription = null,
+                                        contentDescription = stringResource(R.string.more_options_content_desc),
                                     )
                                 }
                             },
@@ -847,7 +847,7 @@ fun AlbumScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options_content_desc)
                         )
                     }
                 }
