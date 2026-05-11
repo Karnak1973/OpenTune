@@ -1,0 +1,3 @@
+## 2024-05-11 - Add missing contentDescription to interactive Action Icons in Jetpack Compose
+**Learning:** Found multiple instances where interactive icons like 'Close' and 'Back' had `contentDescription = null` even when wrapped in interactive containers like `IconButton` or standard icons within headers. TalkBack/screen readers need semantic descriptions on the icons directly rather than leaving them null to announce what the button does effectively.
+**Action:** Always provide meaningful `stringResource(R.string...)` values to `contentDescription` on interactive icons. Use `null` only for decorative visual elements.
