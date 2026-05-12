@@ -606,6 +606,8 @@
     <string name="add_to_queue_content_desc">Add to queue</string>
     <string name="queue_label">Queue</string>
     <string name="more_options_content_desc">More options</string>
+    <string name="select_all_content_desc">Select all</string>
+    <string name="deselect_content_desc">Deselect all</string>
 
     <string name="playlist_description_start">This carefully created playlist features</string>
     <string name="playlist_duration_description">Experience a total of</string>
