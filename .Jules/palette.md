@@ -1,0 +1,3 @@
+## 2024-05-14 - Dynamic Accessibility Descriptions for Toggle Icons
+**Learning:** When a toggle icon button is used to switch between states (e.g., sorting ascending and descending), it is critical to dynamically update the `contentDescription` string resource based on the state variable to accurately reflect the current toggle state for screen readers. A static string or `null` fails to convey the actionable state.
+**Action:** When creating or modifying a toggle UI element (such as a sort direction button), always ensure the `contentDescription` evaluates to a different, meaningful string based on the toggle's boolean/enum state. Additionally, always make sure custom components like `ResizableIconButton` accept and pass down a `contentDescription` parameter.
