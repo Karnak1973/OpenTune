@@ -1,0 +1,3 @@
+## 2025-05-15 - [contentDescription for Compose Icons]
+**Learning:** Found multiple instances where the Compose `Icon` component uses `contentDescription = null` for interactive elements like `more_vert` (More Options), `close` (Close) and `arrow_back` (Back). These are critical missing accessibility labels in Jetpack Compose UI. Also, for decorative/fallback icons like `person`, keeping `contentDescription = null` is appropriate if it has an accompanying text or is purely visual.
+**Action:** Replace `contentDescription = null` with appropriate string resources (e.g. `stringResource(R.string.more_options_content_desc)`, `stringResource(R.string.close)`, `stringResource(R.string.back)`) for actionable icons across the codebase to ensure screen reader accessibility.
