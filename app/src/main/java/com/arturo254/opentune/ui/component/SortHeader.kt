@@ -99,6 +99,7 @@ inline fun <reified T : Enum<T>> SortHeader(
             ResizableIconButton(
                 icon = if (sortDescending) R.drawable.arrow_downward else R.drawable.arrow_upward,
                 color = MaterialTheme.colorScheme.primary,
+                contentDescription = stringResource(if (sortDescending) R.string.action_sort_descending else R.string.action_sort_ascending),
                 modifier =
                     Modifier
                         .size(32.dp)
