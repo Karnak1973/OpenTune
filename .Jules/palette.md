@@ -1,0 +1,3 @@
+## 2024-10-24 - Interactive "More Options" Icons Using Null ContentDescription
+**Learning:** Across multiple OpenTune UI components (e.g., `HomeScreen`, `AlbumScreen`), `Icon`s inside actionable `IconButton` wrappers (specifically the `more_vert` menu icon) use `contentDescription = null` instead of providing a descriptive ARIA-equivalent label like `stringResource(R.string.more_options_content_desc)` for screen readers. This breaks accessibility for interactive elements.
+**Action:** When wrapping generic decorative icons inside actionable buttons (like `IconButton`), always provide a meaningful `contentDescription` on the inner `Icon` (e.g., using a string resource) so assistive technology can announce the action.
