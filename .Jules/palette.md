@@ -1,0 +1,3 @@
+## 2024-05-21 - HistoryScreen Dynamic Action Icons Content Descriptions
+**Learning:** A common accessibility oversight in this app involves interactive `TopAppBar` action icons (like back/close, select/deselect all) that toggle between modes (search, selection) but have hardcoded `contentDescription = null`. This prevents screen readers from announcing critical navigation and state changes.
+**Action:** When updating generic `contentDescription = null` properties on interactive icons, verify if the icon painter dynamically switches based on state (e.g., `if (selection) R.drawable.close else R.drawable.arrow_back`) and use a matching dynamic `stringResource` condition to ensure accurate a11y labels.
