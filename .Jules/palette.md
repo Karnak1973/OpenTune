@@ -1,0 +1,3 @@
+## 2024-05-14 - Top app bars and menus accessibility
+**Learning:** In TopAppBars and interactive items, `contentDescription` for standard action icons (like back/close or "More Options" vertical ellipsis) are frequently hardcoded to `null`.
+**Action:** When working on these components, verify if the icon implies a meaningful action or state change and use a specific `stringResource` dynamically mapped to the state (e.g. `stringResource(if (selection) R.string.close else R.string.back)` for standard toggles and `stringResource(R.string.more_options_content_desc)` for generic menus) rather than falling back to `null`.

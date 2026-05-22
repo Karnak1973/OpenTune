@@ -571,11 +571,14 @@ fun TopPlaylistScreen(
                         }
                     }
                 ) {
+                    val isCloseIcon = selection
                     Icon(
                         painter = painterResource(
-                            if (selection) R.drawable.close else R.drawable.arrow_back
+                            if (isCloseIcon) R.drawable.close else R.drawable.arrow_back
                         ),
-                        contentDescription = null
+                        contentDescription = stringResource(
+                            if (isCloseIcon) R.string.close else R.string.back
+                        )
                     )
                 }
             },
@@ -613,7 +616,7 @@ fun TopPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options_content_desc)
                         )
                     }
                 } else if (!isSearching) {
