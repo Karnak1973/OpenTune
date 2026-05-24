@@ -657,7 +657,7 @@ fun AutoPlaylistScreen(
                                             ) {
                                                 Icon(
                                                     painter = painterResource(R.drawable.more_vert),
-                                                    contentDescription = null,
+                                                    contentDescription = stringResource(R.string.more_options_content_desc),
                                                 )
                                             }
                                         },
@@ -822,7 +822,7 @@ fun AutoPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options_content_desc)
                         )
                     }
                 } else if (!isSearching) {
