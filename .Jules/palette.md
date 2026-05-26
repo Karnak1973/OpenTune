@@ -1,0 +1,3 @@
+## 2024-05-19 - Accessible Sort Order Button
+**Learning:** In reusable Jetpack Compose components like `SortHeader`, passing down dynamic `contentDescription` attributes to wrapped icons (like `ResizableIconButton`) is crucial for screen readers to accurately convey current state (e.g., "Sort ascending" vs "Sort descending") instead of just saying "Button" or using a static `null` description.
+**Action:** When wrapping foundational UI components (like `Image` or `Icon`) in custom abstractions (like `ResizableIconButton`), always expose a `contentDescription` parameter that defaults to `null` so callers can provide contextually relevant accessibility strings.
