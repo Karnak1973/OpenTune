@@ -444,6 +444,8 @@
     <string name="Presets">Presets</string>
     <string name="custom">Custom</string>
     <string name="close">Close</string>
+    <string name="select_all">Select all</string>
+    <string name="deselect_all">Deselect all</string>
     <string name="custom_value">Custom value</string>
     <string name="adjust_radius">Adjust radius</string>
     <string name="cancel">Cancel</string>
