@@ -777,7 +777,7 @@ class MainActivity : ComponentActivity() {
                                                 ) {
                                                     Image(
                                                         painter = painterResource(R.drawable.opentune),
-                                                        contentDescription = null,
+                                                        contentDescription = stringResource(R.string.app_name),
                                                         modifier = Modifier.size(27.dp)
                                                     )
                                                     Spacer(modifier = Modifier.width(8.dp))
@@ -935,7 +935,15 @@ class MainActivity : ComponentActivity() {
                                                             R.drawable.search
                                                         },
                                                     ),
-                                                    contentDescription = null,
+                                                    contentDescription = stringResource(
+                                                        if (active ||
+                                                            !navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route }
+                                                        ) {
+                                                            R.string.back
+                                                        } else {
+                                                            R.string.search
+                                                        }
+                                                    ),
                                                 )
                                             }
                                         },
@@ -952,7 +960,7 @@ class MainActivity : ComponentActivity() {
                                                         ) {
                                                             Icon(
                                                                 painter = painterResource(R.drawable.close),
-                                                                contentDescription = null,
+                                                                contentDescription = stringResource(R.string.close),
                                                             )
                                                         }
                                                     }
