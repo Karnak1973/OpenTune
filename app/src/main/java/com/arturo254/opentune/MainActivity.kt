@@ -777,7 +777,7 @@ class MainActivity : ComponentActivity() {
                                                 ) {
                                                     Image(
                                                         painter = painterResource(R.drawable.opentune),
-                                                        contentDescription = null,
+                                                        contentDescription = stringResource(R.string.app_name),
                                                         modifier = Modifier.size(27.dp)
                                                     )
                                                     Spacer(modifier = Modifier.width(8.dp))
@@ -925,17 +925,18 @@ class MainActivity : ComponentActivity() {
                                                     }
                                                 },
                                             ) {
+                                                val isBackIcon = active || !navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route }
                                                 Icon(
                                                     painterResource(
-                                                        if (active ||
-                                                            !navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route }
-                                                        ) {
+                                                        if (isBackIcon) {
                                                             R.drawable.arrow_back
                                                         } else {
                                                             R.drawable.search
                                                         },
                                                     ),
-                                                    contentDescription = null,
+                                                    contentDescription = stringResource(
+                                                        if (isBackIcon) R.string.back else R.string.search
+                                                    ),
                                                 )
                                             }
                                         },
@@ -952,7 +953,7 @@ class MainActivity : ComponentActivity() {
                                                         ) {
                                                             Icon(
                                                                 painter = painterResource(R.drawable.close),
-                                                                contentDescription = null,
+                                                                contentDescription = stringResource(R.string.close),
                                                             )
                                                         }
                                                     }
