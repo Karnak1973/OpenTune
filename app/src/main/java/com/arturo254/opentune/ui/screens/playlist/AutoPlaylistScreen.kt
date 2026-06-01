@@ -784,7 +784,9 @@ fun AutoPlaylistScreen(
                         painter = painterResource(
                             if (selection) R.drawable.close else R.drawable.arrow_back
                         ),
-                        contentDescription = null
+                        contentDescription = stringResource(
+                            if (selection) R.string.close else R.string.back
+                        )
                     )
                 }
             },
@@ -804,7 +806,9 @@ fun AutoPlaylistScreen(
                             painter = painterResource(
                                 if (count == wrappedSongs.size) R.drawable.deselect else R.drawable.select_all
                             ),
-                            contentDescription = null
+                            contentDescription = stringResource(
+                                if (count == wrappedSongs.size) R.string.deselect_all else R.string.select_all
+                            )
                         )
                     }
 
@@ -822,7 +826,7 @@ fun AutoPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.more_options_content_desc)
                         )
                     }
                 } else if (!isSearching) {
@@ -831,7 +835,7 @@ fun AutoPlaylistScreen(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.search),
-                            contentDescription = null
+                            contentDescription = stringResource(R.string.search)
                         )
                     }
                 }
