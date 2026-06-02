@@ -96,8 +96,10 @@ inline fun <reified T : Enum<T>> SortHeader(
         }
 
         if (sortType != PlaylistSongSortType.CUSTOM && showDescending == true) {
+            val contentDesc = stringResource(if (sortDescending) R.string.sort_descending else R.string.sort_ascending)
             ResizableIconButton(
                 icon = if (sortDescending) R.drawable.arrow_downward else R.drawable.arrow_upward,
+                contentDescription = contentDesc,
                 color = MaterialTheme.colorScheme.primary,
                 modifier =
                     Modifier
