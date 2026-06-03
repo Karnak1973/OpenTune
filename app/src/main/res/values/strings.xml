@@ -666,4 +666,5 @@
     <string name="sleep_timer_desc">Schedule automatic shutdown</string>
 
 
+    <string name="deselect">Deselect all</string>
 </resources>
