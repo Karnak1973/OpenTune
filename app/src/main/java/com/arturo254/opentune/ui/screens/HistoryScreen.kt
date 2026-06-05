@@ -464,7 +464,7 @@ fun HistoryScreen(
                         painter = painterResource(
                             if (count == wrappedItems.size) R.drawable.deselect else R.drawable.select_all
                         ),
-                        contentDescription = null
+                        contentDescription = stringResource(if (count == wrappedItems.size) R.string.deselect_all else R.string.select_all)
                     )
                 }
                 IconButton(
