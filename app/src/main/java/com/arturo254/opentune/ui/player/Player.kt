@@ -1242,7 +1242,7 @@ fun BottomSheetPlayer(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.skip_previous),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.previous_action),
                         tint = sideButtonContentColor.copy(
                             alpha = if (canSkipPrevious) 1f else 0.5f
                         ),
@@ -1280,7 +1280,7 @@ fun BottomSheetPlayer(
                             painter = painterResource(
                                 if (isPlaying) R.drawable.pause else R.drawable.play
                             ),
-                            contentDescription = null,
+                            contentDescription = stringResource(if (isPlaying) R.string.pause_action else R.string.play_action),
                             tint = iconButtonColor,
                             modifier = Modifier.size(32.dp)
                         )
@@ -1313,7 +1313,7 @@ fun BottomSheetPlayer(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.skip_next),
-                        contentDescription = null,
+                        contentDescription = stringResource(R.string.next_action),
                         tint = sideButtonContentColor.copy(
                             alpha = if (canSkipNext) 1f else 0.5f
                         ),
