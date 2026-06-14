@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 fun ResizableIconButton(
+    contentDescription: String? = null,
     @DrawableRes icon: Int,
     modifier: Modifier = Modifier,
     color: Color = MaterialTheme.colorScheme.onSurface,
@@ -43,7 +44,7 @@ fun ResizableIconButton(
 ) {
     Image(
         painter = painterResource(icon),
-        contentDescription = null,
+        contentDescription = contentDescription,
         colorFilter = ColorFilter.tint(color),
         modifier = modifier
             .clickable(
