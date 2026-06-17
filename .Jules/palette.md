@@ -1,0 +1,3 @@
+## 2024-06-17 - Dynamic Accessibility Descriptions for Toggle Actions
+**Learning:** In Jetpack Compose, when an icon represents a toggleable action (like liking/unliking), screen readers need the `contentDescription` to reflect the action that will occur if clicked, rather than a generic or null description. `contentDescription = null` causes screen readers to skip the element entirely, which is detrimental to accessibility.
+**Action:** Always use dynamic `stringResource` calls for `contentDescription` on toggleable action icons (e.g., `stringResource(if (isLiked) R.string.action_remove_like else R.string.action_like)`). Ensure both states have corresponding string resources defined.
