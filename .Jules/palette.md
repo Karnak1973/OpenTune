@@ -1,0 +1,3 @@
+## 2024-06-19 - Accessibility Improvements for OpenTune Dynamic Action Icons
+**Learning:** In interactive Jetpack Compose screens (like TopAppBar or Selection menus), icons often switch their visual state dynamically based on user interaction (e.g., Back vs Close, Select All vs Deselect All). Leaving `contentDescription = null` or using a static string makes these UI transitions inaccessible to screen reader users.
+**Action:** When a `painterResource` uses conditional logic to render different icons, ensure the `contentDescription` uses an identical dynamic condition to resolve the correct accessibility string resource accurately reflecting the current visual state.
