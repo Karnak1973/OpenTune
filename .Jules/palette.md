@@ -1,0 +1,3 @@
+## 2024-06-24 - Dynamic Content Descriptions for State-Toggled Icons
+**Learning:** When a Jetpack Compose `Icon` dynamically changes its `painterResource` based on a state (e.g., toggling between a back arrow and a search glass), setting `contentDescription = null` leaves screen readers unaware of the icon's current purpose.
+**Action:** Extract the state condition into a local variable and use it to dynamically resolve both the `painterResource` and an accurate `stringResource` for the `contentDescription` (e.g., `stringResource(if (isBack) R.string.back else R.string.search)`), ensuring accessibility remains synchronized with the UI.
