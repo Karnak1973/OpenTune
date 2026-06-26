@@ -1,0 +1,3 @@
+## 2024-05-18 - MainActivity accessibility fixes
+**Learning:** Found multiple instances where interactive `Icon`s inside `IconButton`s in `MainActivity.kt` have `contentDescription = null`. This degrades the screen reader experience.
+**Action:** When an `Icon` is purely decorative and accompanied by text, `contentDescription = null` is okay. However, for standalone action icons like 'Search', 'Clear', or 'Back' inside `IconButton`s, they must have descriptive `contentDescription`s dynamically resolving to `R.string.search`, `R.string.clear`, or `R.string.back` based on their state to ensure proper accessibility.
