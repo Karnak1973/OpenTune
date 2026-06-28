@@ -64,6 +64,7 @@ inline fun <reified T : Enum<T>> SortHeader(
             modifier = Modifier.widthIn(min = 172.dp),
         ) {
             enumValues<T>().forEach { type ->
+                val isSelected = sortType == type
                 DropdownMenuItem(
                     text = {
                         Text(
@@ -76,9 +77,7 @@ inline fun <reified T : Enum<T>> SortHeader(
                         Icon(
                             painter =
                                 painterResource(
-                                    if (sortType ==
-                                        type
-                                    ) {
+                                    if (isSelected) {
                                         R.drawable.radio_button_checked
                                     } else {
                                         R.drawable.radio_button_unchecked
@@ -103,6 +102,7 @@ inline fun <reified T : Enum<T>> SortHeader(
                     Modifier
                         .size(32.dp)
                         .padding(8.dp),
+                contentDescription = stringResource(if (sortDescending) R.string.sort_descending else R.string.sort_ascending),
                 onClick = { onSortDescendingChange(!sortDescending) },
             )
         }
