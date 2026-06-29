@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility Labels for Icons Inside Menu Items
+**Learning:** In Jetpack Compose, when an icon is placed inside a broader interactive element (like a menu entry or list item) that already has a text label, adding a `contentDescription` to the icon creates an accessibility anti-pattern. Screen readers like TalkBack will redundantly announce the action twice (e.g., "Like", then "Like"). The `null` description was intentional.
+**Action:** When adding accessibility labels to icons, verify if the icon is standalone (like an `IconButton` in a top app bar) or part of a compound component. Only add `contentDescription` strings to standalone icon-only buttons. For compound components with text labels, keep `contentDescription = null` on the decorative icon.
