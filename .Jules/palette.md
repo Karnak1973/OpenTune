@@ -1,0 +1,3 @@
+## 2024-07-01 - Add Screen Reader Context to Dynamic TopAppBar Icons
+**Learning:** When Jetpack Compose TopAppBar icons dynamically switch visual states based on boolean variables (e.g., toggling between a Back arrow and a Close cross based on a `selection` state), their accessibility descriptions often remain statically hardcoded to `null` or a generic description, leaving screen readers out of sync with the visual UI.
+**Action:** Always map the dynamic boolean condition governing the visual `painterResource` directly to the `contentDescription` string resource logic (e.g., `stringResource(if (selection) R.string.close else R.string.back)`) to ensure perfect synchronization between visual output and accessibility announcements.
