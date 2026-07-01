@@ -925,17 +925,18 @@ class MainActivity : ComponentActivity() {
                                                     }
                                                 },
                                             ) {
+                                                val isBackIcon = active || !navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route }
                                                 Icon(
                                                     painterResource(
-                                                        if (active ||
-                                                            !navigationItems.fastAny { it.route == navBackStackEntry?.destination?.route }
-                                                        ) {
+                                                        if (isBackIcon) {
                                                             R.drawable.arrow_back
                                                         } else {
                                                             R.drawable.search
                                                         },
                                                     ),
-                                                    contentDescription = null,
+                                                    contentDescription = stringResource(
+                                                        if (isBackIcon) R.string.back else R.string.search
+                                                    ),
                                                 )
                                             }
                                         },
@@ -952,7 +953,7 @@ class MainActivity : ComponentActivity() {
                                                         ) {
                                                             Icon(
                                                                 painter = painterResource(R.drawable.close),
-                                                                contentDescription = null,
+                                                                contentDescription = stringResource(R.string.clear),
                                                             )
                                                         }
                                                     }
