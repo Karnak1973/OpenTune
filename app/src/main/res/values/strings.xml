@@ -666,4 +666,10 @@
     <string name="sleep_timer_desc">Schedule automatic shutdown</string>
 
 
+    <string name="action_remove_like">Remove like</string>
+    <string name="action_like">Like</string>
+    <string name="more_options_content_desc">More options</string>
+    <string name="pause_action">Pause</string>
+    <string name="previous_action">Previous</string>
+    <string name="next_action">Next</string>
 </resources>
