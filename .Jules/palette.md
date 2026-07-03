@@ -1,0 +1,3 @@
+## 2024-07-04 - Dynamic Accessibility Labels in TopAppBar
+**Learning:** In OpenTune's top navigation bar (`MainActivity.kt`), the leading navigation icon dynamically switches between a 'Back' arrow and a 'Search' magnifying glass based on the navigation stack state (`active` vs route presence). To provide accurate screen reader support, the `contentDescription` must match this exact dynamic logic instead of being a static string or `null`.
+**Action:** Always check the `painterResource` logic when dealing with Jetpack Compose `Icon` or `Image` components. If the visual icon switches dynamically, the `contentDescription` string resource must mirror that same conditional state (e.g., using a `stringResource` with an inline `if/else`).
