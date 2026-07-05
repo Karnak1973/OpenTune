@@ -1,0 +1,3 @@
+## 2024-05-24 - Dynamic Accessibility for Sorting Icon
+**Learning:** Hardcoding `contentDescription = null` on generic UI wrapper components like `ResizableIconButton` forces all call sites to be inaccessible. Adding a nullable parameter allows contextual labels. For sorting headers, using dynamic string resources (e.g., `if (sortDescending) sort_descending else sort_ascending`) drastically improves the screen reader experience.
+**Action:** Expose `contentDescription: String? = null` on custom button wrappers. Apply dynamic string resources that accurately reflect the current toggle state for accessibility.
