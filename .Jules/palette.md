@@ -1,0 +1,3 @@
+## 2024-05-15 - Dynamic Content Descriptions for Sort Headers
+**Learning:** Hardcoded `null` values for `contentDescription` in sorting arrows (`ResizableIconButton`) severely impact screen reader users, leaving them unaware of whether a list is sorted ascending or descending. Providing a dynamic string resource based on state allows screen readers to accurately narrate the current sort order.
+**Action:** Always expose a `contentDescription` parameter on custom, interactive composables (like `ResizableIconButton`) and pass dynamic strings based on UI state (e.g., `if (sortDescending) R.string.sort_descending else R.string.sort_ascending`) when invoking them in components like `SortHeader`.
