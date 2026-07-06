@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility improvements in HistoryScreen
+**Learning:** Found multiple instances of `contentDescription = null` for action icons (like back, clear, select all, deselect all, more options, search) in TopAppBars. Screen reader users would have no context for what these buttons do. Also, dynamic icons like a select/deselect toggle need dynamic content descriptions that match their visual state.
+**Action:** Replace `contentDescription = null` with appropriate string resources, using dynamic logic `stringResource(if (state) R.string.state_a else R.string.state_b)` where the icon changes based on state. Ensure missing strings (like "Deselect all") are added to `strings.xml`.
