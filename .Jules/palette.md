@@ -1,0 +1,3 @@
+## 2024-07-07 - Accessibility in SearchBar TopAppBar Icons
+**Learning:** Found that the dynamic search/back toggle and clear button inside MainActivity's SearchBar were lacking proper `contentDescription` (set to `null`), making them inaccessible to screen readers. For the dynamic toggle, the condition used for the icon must also be mirrored for the string resource.
+**Action:** When updating generic `contentDescription = null` properties on interactive Jetpack Compose icons (like in SearchBar/TopAppBar), ensure that the `contentDescription` correctly mirrors dynamic state conditions and utilizes appropriate accessibility string resources. Keep `null` only for purely decorative images (like app logos next to app names).
