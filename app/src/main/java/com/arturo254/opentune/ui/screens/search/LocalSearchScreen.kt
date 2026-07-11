@@ -140,7 +140,7 @@ fun LocalSearchScreen(
 
                             Icon(
                                 painter = painterResource(R.drawable.navigate_next),
-                                contentDescription = null,
+                                contentDescription = stringResource(R.string.next_action),
                             )
                         }
                     }
