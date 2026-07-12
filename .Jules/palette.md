@@ -1,0 +1,3 @@
+## 2024-11-20 - Missing Accessibility Labels on Navigation and Search Icons
+**Learning:** Found multiple instances in MainActivity.kt where interactive icons (Back/Search and Clear buttons) inside a TopAppBar/SearchBar use `contentDescription = null`. This makes it completely inaccessible to screen reader users who won't know what these crucial navigation and interaction buttons do.
+**Action:** Replace `contentDescription = null` with dynamic or specific `stringResource` calls matching their current state and functionality (e.g., Back vs Search, and Clear). Use `R.string.back`, `R.string.search`, and `R.string.clear` instead of null.
