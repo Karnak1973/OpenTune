@@ -444,7 +444,7 @@ fun HistoryScreen(
                     painter = painterResource(
                         if (selection) R.drawable.close else R.drawable.arrow_back
                     ),
-                    contentDescription = null
+                    contentDescription = stringResource(if (selection) R.string.clear else R.string.back)
                 )
             }
         },
