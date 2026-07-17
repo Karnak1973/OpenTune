@@ -1,0 +1,3 @@
+## 2024-05-24 - Expose contentDescription in Custom Interactive Wrappers
+**Learning:** Custom Compose interactive wrappers like `ResizableIconButton` were hardcoding `contentDescription = null` for their internal `Image` or `Icon` components, which breaks screen reader accessibility by hiding interactive elements from assistive technologies.
+**Action:** Always expose an optional `contentDescription: String? = null` parameter in custom UI wrappers and pass it down to the underlying image/icon elements, ensuring `modifier` remains the first optional parameter according to Compose style guidelines.
