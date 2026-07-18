@@ -1,0 +1,3 @@
+## 2024-05-23 - Hardcoded Accessibility Labels in Reusable Compose Wrappers
+**Learning:** When creating reusable interactive components in Jetpack Compose (like `ResizableIconButton` wrapping an `Image`), hardcoding `contentDescription = null` propagates accessibility failures to all call sites, preventing screen readers from announcing any icon actions.
+**Action:** Always expose an optional `contentDescription: String? = null` parameter in the Composable signature (immediately after `modifier: Modifier = Modifier`) and pass it down to the underlying `Image`/`Icon` to allow callers to provide proper accessibility strings.
