@@ -1,0 +1,3 @@
+## 2024-05-19 - Accessible Sort Direction Toggles
+**Learning:** Hardcoded `null` content descriptions in custom interactive Compose wrappers like `ResizableIconButton` create accessibility blind spots in the UI, particularly for dynamic elements like sort direction toggles (`R.drawable.arrow_downward` / `R.drawable.arrow_upward`) which lack localized string resources mapping to their directions.
+**Action:** Expose an optional `contentDescription: String? = null` parameter in the wrappers and dynamically map UI state to directional accessibility strings (`R.string.sort_descending` / `R.string.sort_ascending`) when invoking them in components like `SortHeader`.
