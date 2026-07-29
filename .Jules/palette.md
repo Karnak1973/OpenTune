@@ -1,0 +1,3 @@
+## 2024-05-13 - Add content description to ResizableIconButton and SortHeader
+**Learning:** Reusable interactive components like `ResizableIconButton` should expose a `contentDescription` parameter to allow call sites to provide context-specific accessibility labels. Hardcoding `null` prevents proper screen reader support. Sort toggle buttons benefit significantly from explicit dynamic labels based on their state (e.g., "Sort descending" vs "Sort ascending").
+**Action:** When creating custom Compose wrappers around `Image` or `Icon`, always include `contentDescription: String? = null` in the signature and pass it through. Ensure dynamic state-based icons have matching dynamic `contentDescription` strings.
