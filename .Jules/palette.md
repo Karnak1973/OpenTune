@@ -1,0 +1,3 @@
+## 2024-05-19 - Custom Compose Wrappers Need Accessibility Parameters
+**Learning:** Custom interactive Jetpack Compose wrappers (like ResizableIconButton) frequently omit `contentDescription` parameters, hardcoding `null` in their underlying UI elements. This makes components completely inaccessible to screen readers.
+**Action:** When creating or modifying custom interactive Compose wrappers, always expose an optional `contentDescription: String? = null` parameter (placed after `modifier: Modifier = Modifier`) and pass it to the underlying `Image` or `Icon`. Ensure all call sites are updated to provide localized string resources where applicable.
