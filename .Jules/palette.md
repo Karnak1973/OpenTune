@@ -1,0 +1,3 @@
+## 2024-06-03 - Expose content descriptions for interactive icon wrappers
+**Learning:** Hardcoding `contentDescription = null` within generic interactive UI wrappers (like `ResizableIconButton`) creates widespread accessibility blindspots, as it prevents screen readers from announcing the purpose of the underlying icon across all instances where it is used.
+**Action:** Always expose an optional `contentDescription: String? = null` parameter in custom Compose wrappers and pass localized string resources from the call site (e.g., dynamically toggling between "Sort ascending" and "Sort descending").
