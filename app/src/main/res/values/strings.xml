@@ -666,4 +666,7 @@
     <string name="sleep_timer_desc">Schedule automatic shutdown</string>
 
 
+    <string name="sort_ascending">Sort ascending</string>
+    <string name="sort_descending">Sort descending</string>
+
 </resources>
