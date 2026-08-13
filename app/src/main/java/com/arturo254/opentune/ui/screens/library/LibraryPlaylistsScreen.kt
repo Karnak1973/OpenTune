@@ -358,6 +358,7 @@ fun LibraryPlaylistsScreen(
                 HideOnScrollFAB(
                     lazyListState = lazyListState,
                     icon = R.drawable.add,
+                    contentDescription = stringResource(R.string.add),
                     onClick = {
                         showCreatePlaylistDialog = true
                     },
@@ -499,6 +500,7 @@ fun LibraryPlaylistsScreen(
                 HideOnScrollFAB(
                     lazyListState = lazyGridState,
                     icon = R.drawable.add,
+                    contentDescription = stringResource(R.string.add),
                     onClick = {
                         showCreatePlaylistDialog = true
                     },
