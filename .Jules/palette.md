@@ -1,0 +1,3 @@
+## 2024-11-20 - Adding Accessibility to Reusable Components
+**Learning:** Reusable components like `ResizableIconButton` that wrap foundational visual elements (like `Image` or `Icon`) should never hardcode `contentDescription = null`. Doing so blocks accessibility from being passed down from callers.
+**Action:** Expose an optional `contentDescription: String? = null` parameter on all custom interactive wrapper components to allow callers to provide localized string resources (like dynamic sort directions `R.string.sort_descending`) to support screen readers without breaking existing call sites.
