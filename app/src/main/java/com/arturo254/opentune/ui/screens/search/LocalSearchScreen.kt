@@ -255,6 +255,7 @@ fun LocalSearchScreen(
                     EmptyPlaceholder(
                         icon = R.drawable.search,
                         text = stringResource(R.string.no_results_found),
+                        contentDescription = stringResource(R.string.search),
                     )
                 }
             }
