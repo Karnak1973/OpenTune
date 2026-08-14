@@ -22,6 +22,7 @@ fun EmptyPlaceholder(
     @DrawableRes icon: Int,
     text: String,
     modifier: Modifier = Modifier,
+    contentDescription: String? = null,
 ) {
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -32,7 +33,7 @@ fun EmptyPlaceholder(
     ) {
         Image(
             painter = painterResource(icon),
-            contentDescription = null,
+            contentDescription = contentDescription,
             colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onBackground),
             modifier = Modifier.size(64.dp),
         )
