@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import com.arturo254.opentune.LocalPlayerAwareWindowInsets
 import com.arturo254.opentune.ui.utils.isScrollingUp
 
@@ -27,6 +28,7 @@ fun BoxScope.HideOnScrollFAB(
     visible: Boolean = true,
     lazyListState: LazyListState,
     @DrawableRes icon: Int,
+    contentDescription: String? = null,
     onClick: () -> Unit,
 ) {
     AnimatedVisibility(
@@ -47,7 +49,7 @@ fun BoxScope.HideOnScrollFAB(
         ) {
             Icon(
                 painter = painterResource(icon),
-                contentDescription = null,
+                contentDescription = contentDescription,
             )
         }
     }
@@ -58,6 +60,7 @@ fun BoxScope.HideOnScrollFAB(
     visible: Boolean = true,
     lazyListState: LazyGridState,
     @DrawableRes icon: Int,
+    contentDescription: String? = null,
     onClick: () -> Unit,
 ) {
     AnimatedVisibility(
@@ -78,7 +81,7 @@ fun BoxScope.HideOnScrollFAB(
         ) {
             Icon(
                 painter = painterResource(icon),
-                contentDescription = null,
+                contentDescription = contentDescription,
             )
         }
     }
@@ -89,6 +92,7 @@ fun BoxScope.HideOnScrollFAB(
     visible: Boolean = true,
     scrollState: ScrollState,
     @DrawableRes icon: Int,
+    contentDescription: String? = null,
     onClick: () -> Unit,
 ) {
     AnimatedVisibility(
@@ -109,7 +113,7 @@ fun BoxScope.HideOnScrollFAB(
         ) {
             Icon(
                 painter = painterResource(icon),
-                contentDescription = null,
+                contentDescription = contentDescription,
             )
         }
     }
