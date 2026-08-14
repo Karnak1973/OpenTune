@@ -1,0 +1,3 @@
+## 2024-05-19 - Added Content Description to HideOnScrollFAB
+**Learning:** In OpenTune, the `HideOnScrollFAB` custom wrapper for `FloatingActionButton` hardcoded the `contentDescription = null` for its internal `Icon`. This caused important floating action buttons (like Shuffle or Add) to be unannounced by screen readers, creating an accessibility void across multiple key screens (Stats, Library, Artist, Home, History).
+**Action:** When working with custom reusable Compose UI elements (like `HideOnScrollFAB`, `ResizableIconButton`), ensure an optional `contentDescription: String? = null` parameter is exposed so parent call sites can provide localized string resources (e.g., `stringResource(R.string.shuffle)`) for proper a11y support.
