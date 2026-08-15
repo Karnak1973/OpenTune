@@ -1,0 +1,3 @@
+## 2024-08-15 - Exposing contentDescription in custom Compose FABs
+**Learning:** In OpenTune, several custom Jetpack Compose components (like `HideOnScrollFAB`) wrap standard UI elements (like `Icon` inside `FloatingActionButton`) but omit accessibility parameters, hardcoding `contentDescription = null`. This creates silent UI elements for screen readers across multiple screens.
+**Action:** When designing or refactoring custom wrapper components in Compose, always expose an optional `contentDescription` parameter that defaults to `null` so call sites can pass localized context, particularly for icon-only action buttons.
