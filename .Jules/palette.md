@@ -1,0 +1,3 @@
+## 2024-05-19 - [Adding Content Descriptions to ResizableIconButton]
+**Learning:** Adding content descriptions to reusable components like `ResizableIconButton` enables better screen reader accessibility when used in instances like `SortHeader` where context is purely visual.
+**Action:** When creating or updating Jetpack Compose UI components containing `Icon` or `Image` (like `ResizableIconButton`), always ensure an optional `contentDescription: String? = null` parameter is exposed and mapped to the underlying element, and pass appropriate `stringResource` dynamically where context dictates (e.g. `R.string.sort_descending` in `SortHeader`).
