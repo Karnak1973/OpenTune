@@ -153,9 +153,9 @@ fun ReleaseNotesCard() {
                     Icon(
                         imageVector = if (isExpanded) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
                         contentDescription = if (isExpanded)
-                            "Contraer notas de versión"
+                            stringResource(R.string.collapse)
                         else
-                            "Expandir notas de versión",
+                            stringResource(R.string.expand),
                         tint = MaterialTheme.colorScheme.primary
                     )
                 }
