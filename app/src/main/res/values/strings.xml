@@ -666,4 +666,6 @@
     <string name="sleep_timer_desc">Schedule automatic shutdown</string>
 
 
+    <string name="error">Error</string>
+    <string name="info">Information</string>
 </resources>

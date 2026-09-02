@@ -122,7 +122,7 @@ fun ReleaseNotesCard() {
                     ) {
                         Icon(
                             imageVector = Icons.Filled.NewReleases,
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.release_notes),
                             modifier = Modifier
                                 .padding(10.dp)
                                 .size(24.dp),
@@ -263,7 +263,7 @@ private fun ErrorContent(errorItem: ReleaseNoteItem) {
         ) {
             Icon(
                 imageVector = Icons.Filled.Info,
-                contentDescription = null,
+                contentDescription = stringResource(R.string.error),
                 tint = MaterialTheme.colorScheme.error,
                 modifier = Modifier.size(24.dp)
             )
@@ -409,7 +409,7 @@ private fun EmptyState() {
         ) {
             Icon(
                 imageVector = Icons.Filled.NewReleases,
-                contentDescription = null,
+                contentDescription = stringResource(R.string.info),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                 modifier = Modifier.size(48.dp)
             )
