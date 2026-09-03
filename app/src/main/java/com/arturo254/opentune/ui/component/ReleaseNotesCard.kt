@@ -122,7 +122,7 @@ fun ReleaseNotesCard() {
                     ) {
                         Icon(
                             imageVector = Icons.Filled.NewReleases,
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.release_notes),
                             modifier = Modifier
                                 .padding(10.dp)
                                 .size(24.dp),
