@@ -1,0 +1,3 @@
+## 2024-05-24 - Dynamic Accessibility for Sort Toggles
+**Learning:** In reusable Jetpack Compose components (like ResizableIconButton), when adding a contentDescription parameter, it should be optional (defaulting to null) to avoid breaking existing usages, but critical call sites (like SortHeader) MUST be updated to pass context-aware descriptions (e.g., sort_descending/ascending). Otherwise, the accessibility enhancement provides no real-world UX improvement.
+**Action:** Always verify call sites when adding accessibility parameters to shared UI components and provide meaningful string resources based on the component's state.
