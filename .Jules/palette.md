@@ -1,0 +1,3 @@
+## 2024-09-07 - Add accessibility strings for Sort directions
+**Learning:** Found a reusable Jetpack Compose UI component `SortHeader` that contained an icon for toggling sort direction (ascending/descending) but it lacked a contentDescription for screen readers. Since this component is used across the app for sorting lists (like Playlists and Songs), adding a dynamic contentDescription improves accessibility system-wide without changing backend logic.
+**Action:** When inspecting generic or customizable components (like `ResizableIconButton`), ensure that their parameters allow an optional `contentDescription` to be passed from the parent caller, so context-specific accessibility can be added easily.
