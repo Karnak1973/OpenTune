@@ -1,0 +1,3 @@
+## 2024-03-20 - Adding Accessibility Descriptions to Jetpack Compose sorting toggles
+**Learning:** For sort direction toggle icons in OpenTune UI components (e.g., in `SortHeader`), using generic `null` content descriptions prevents screen readers from announcing their purpose. These components should use dynamic localized string resources (like `sort_descending` or `sort_ascending`) mapped to the current toggle state.
+**Action:** When updating a reusable component like `ResizableIconButton` to accept a `contentDescription` parameter, always update at least one call site (such as `SortHeader`) to pass localized string parameters that provide clear accessibility context based on the UI state.
