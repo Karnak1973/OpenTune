@@ -1,0 +1,3 @@
+## 2024-06-25 - Accessible Sort Toggles
+**Learning:** In Android Jetpack Compose, accessibility labels for icon-only buttons (`contentDescription`) are often left `null` in reusable components. When updating a component like `ResizableIconButton` to accept an optional `contentDescription`, it's critical to also update at least one call site (like `SortHeader`) with localized string resources to actually deliver the UX improvement to end-users.
+**Action:** When adding accessibility features to core UI components, always trace the component to its usage and implement a concrete accessibility string (e.g., using `stringResource`) to ensure the improvement is realized in the app.
