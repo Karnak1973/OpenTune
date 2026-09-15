@@ -1039,7 +1039,7 @@ fun BottomSheetPlayer(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.more_vert),
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.more_options),
                             tint = iconButtonColor,
                             modifier = Modifier
                                 .align(Alignment.Center)
