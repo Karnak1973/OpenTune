@@ -1,0 +1,3 @@
+## 2024-05-24 - Accessibility parameter omission in custom Compose components
+**Learning:** In Jetpack Compose codebases, custom wrapper components for icons (like `ResizableIconButton`) often omit the `contentDescription` parameter entirely, defaulting the underlying `Image` to `null`. This makes any interactive use of these components invisible to screen readers, propagating accessibility issues throughout the app.
+**Action:** When auditing a Compose app for accessibility, always check custom UI components (like Buttons or Icon wrappers) to ensure they expose and correctly pass down a `contentDescription` parameter to their underlying primitive elements.
