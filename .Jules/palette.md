@@ -1,0 +1,3 @@
+## 2024-05-20 - Palette: Add accessible content descriptions to sort toggles
+**Learning:** In OpenTune, `ResizableIconButton` inside `SortHeader` is used for toggling sort direction, but it lacked an accessible `contentDescription`, defaulting to `null`. This prevents screen readers from announcing the sort toggle state (ascending vs descending).
+**Action:** Modified `ResizableIconButton` in `IconButton.kt` to accept a `contentDescription` parameter. Then passed `stringResource` dynamically updating between `R.string.sort_ascending` and `R.string.sort_descending` based on the `sortDescending` state in `SortHeader`. Also added corresponding string resources in `strings.xml`.
